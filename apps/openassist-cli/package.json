@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@iarna/toml": "^2.2.5",
-    "@inquirer/prompts": "^8.8.0",
+    "@inquirer/prompts": "^8.8.1",
     "@openassist/config": "workspace:*",
     "@openassist/core-runtime": "workspace:*",
     "@openassist/core-types": "workspace:*",

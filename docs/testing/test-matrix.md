@@ -406,13 +406,13 @@ The wildcard health-URL case in `setup-quickstart-branches.test.ts` simulates se
 
 Node runtime rejection is exercised by `tests/node/runtime-version.test.ts` for both CLI and daemon before application imports.
 
-Dependency maintenance uses pnpm 12.21.0 with `allowBuilds` and narrowly scoped security overrides in `pnpm-workspace.yaml`. `pnpm verify:all` includes `pnpm audit:dependencies`: production and full reports are retained under `coverage/audit`, high/critical findings fail verification, and registry failures never count as success. Weekly Dependabot updates group minor/patch releases while keeping major migrations separate.
+Dependency maintenance uses pnpm 12.29.0 with `allowBuilds` and narrowly scoped security overrides in `pnpm-workspace.yaml`. `pnpm verify:all` includes `pnpm audit:dependencies`: production and full reports are retained under `coverage/audit`, high/critical findings fail verification, and registry failures never count as success. Weekly Dependabot updates group minor/patch releases while keeping major migrations separate.
 
 `tests/node/whatsapp-signal-compatibility.test.ts` verifies real Baileys/libsignal encryption and decryption across a persisted-session reload without a network account.
 
 - `tests/vitest/provider-model-catalog.test.ts`: current defaults, saved/retired IDs, exact capability matching, reasoning prompts, adaptive/manual validation, and actual SDK request payloads with mocked transport.
 
-pnpm 12.21.0 ships a native executable. Bootstrap and CI install it through npm with `--allow-scripts=pnpm`; Corepack is no longer used. Workspace build permissions remain explicitly listed in `pnpm-workspace.yaml` under `allowBuilds`. Dependency audits invoke the package-manager executable directly on Linux, macOS and Windows and retain both complete JSON reports under `coverage/audit`.
+pnpm 12.29.0 ships a native executable. Bootstrap and CI install it through npm with `--allow-scripts=pnpm`; Corepack is no longer used. Workspace build permissions remain explicitly listed in `pnpm-workspace.yaml` under `allowBuilds`. Dependency audits invoke the package-manager executable directly on Linux, macOS and Windows and retain both complete JSON reports under `coverage/audit`.
 
 `tests/vitest/provider-auth-contracts.test.ts` covers OpenAI/Anthropic callback and PKCE exchange, token metadata, missing credentials, malformed responses and error redaction, plus compatible-endpoint auth boundaries. `config-security-schema.test.ts` checks Zod 4 channel secret arrays, operator IDs, rejection paths and nested security defaults.
 
@@ -423,6 +423,8 @@ The September 30 post-release follow-up raises the Axios floor to `1.20.0` for f
 The model-catalog suite covers saved Opus 4.5 alias validation and manual request mapping. Quickstart flow tests save and reload configurations for unchanged models, compatible model changes, accepted thinking resets, and declined resets followed by another model.
 
 `lifecycle-release.test.ts` preserves known Windows/Unix instance fingerprint values, equivalent path normalization, distinct-path separation and independence from config/env-file contents or existence. The Node/Vitest quickstart OAuth suites allocate unique fixture directories with fixed non-secret prefixes and retain all device-code/callback/retry/readiness cases. CodeQL #42 remediation is checked with a full branch analysis because PR diff analysis can omit unchanged baseline findings.
+
+The 0.2.8 tar 8 migration adds bounded malformed-PAX size and multiline-path fixtures to the lifecycle release suite. Invalid metadata and unsafe link graphs must fail before output creation; ordinary files and native package symlinks/hardlinks remain valid controls. Dependency-floor checks cover tar 8.1.7, ws 8.23.2, protobufjs 7.6.6, cross-spawn 7.1.2 and the CommonJS coverage graph's glob 14.0.9/minimatch 11.0.12. Runtime guards reject pre-24.24.0 source runtimes; source/CI/bootstrap/native packaging pins move together without changing coverage thresholds or adding retries.
 
 `tests/vitest/current-provider-models.test.ts` verifies GPT-6 Responses/Codex payloads, route-specific mode rejection, Claude mandatory thinking, internal stream folding, output limits and durable replay metadata after context changes. Azure provider tests exercise all three GPT-6 hints under API-key and Entra auth while retaining deployment names. These are fake-transport checks, not live account certification.
 

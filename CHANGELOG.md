@@ -6,6 +6,15 @@ The format follows Keep a Changelog conventions. Release preparation and actual 
 
 ## [Unreleased]
 
+## [0.2.8] - 2026-12-12
+
+- Prepare the 0.2.8 security maintenance candidate; synchronize root/CLI/daemon versions, source toolchain, release notes and operator migration guidance. Signed v0.2.7 remains public stable during preparation. Existing signed assets are immutable; installed operators receive fixes only through an explicit update after protected publication and four-target public verification.
+- Upgrade tar from 7.5.23 to 8.1.7 and migrate archive listing, extraction and native packaging to the explicit synchronous APIs. Retain bounded decompression, complete archive/link validation before output creation, traversal/cycle/hardlink rejection and valid internal package links. Add bounded malformed-PAX size/multiline-path regressions. This removes reported parser/extraction memory, framing and containment vulnerabilities without bypassing production signatures or weakening admission.
+- Advance bundled/CI Node and the enforced source minimum to 24.24.0 for upstream HTTP/HTTP2/TLS/crypto security repairs. Reject older runtimes before loading application/provider/storage modules and synchronize bootstrap fallback, all workflows and source/service guidance. Source operators must update shell and service Node; new signed packages will carry the private runtime. Older packages retain their shipped runtime.
+- Repair production/full audits with ws 8.23.2, protobufjs 7.6.6, cross-spawn 7.1.2 and coverage-only glob 14.0.9/minimatch 11.0.12. Retain compatible transitive major lines, CommonJS coverage selection and resolved-version guards; remove only obsolete overrides with no affected copy remaining. No advisory dismissal, warning suppression or coverage reduction is used.
+- Update OpenAI SDK to 7.72.0, exact Anthropic SDK to 1.20.0, grammY to 1.48.0, Inquirer prompts to 8.8.2, cron-parser to 5.10.7, Node 24 types to 24.19.5, paired Vitest/coverage-v8 to 5.1.2 and pnpm to 12.29.0. Preserve provider models/settings, explicit credentials/endpoints, Anthropic API version 2023-06-01, disabled SDK logging/tracing, bounded replay and runtime tool/access policy. New vendor API helpers remain unused.
+- Replace deprecated pnpm peerDependencyRules with an exact Baileys 6.7.24 audio-decode peer override, retaining the tested @audio/decode 4.2.0 alias, version-specific waveform patch, optional dependency and existing build permissions. Frozen install and deployed codec/media checks must continue to verify this combination.
+
 - Stabilize the Windows lifecycle malformed-source-selector regression without increasing its five-second timeout: replace twenty-eight matrix-body disk flushes with scoped install-state boundary spies, preserve all fourteen rejection/no-fetch/cache-contract combinations, and retain real saved-state/cache checks for both record formats in a separate case. Production durability, coverage/audit gates and immutable v0.2.7 assets are unchanged; document the test split and measured I/O evidence.
 
 ## [0.2.7] - 2026-11-20

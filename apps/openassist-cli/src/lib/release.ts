@@ -103,7 +103,7 @@ export function unpackRelease(archive: Buffer, target: string): void {
   fs.writeFileSync(file, unpacked, {mode: 0o600});
   const entries = new Map<string, {type: string; link: string}>();
   try {
-    tar.t({file, sync: true, strict: true, onReadEntry: entry => {
+    tar.listSync({file, strict: true, onEntry: entry => {
       const name = entry.path.replace(/\/$/, "");
       if (!name || path.posix.isAbsolute(name) || /[\\\x00-\x1f:]/.test(name) ||
           name.split('/').some(p => p === '..' || p === '.' || !p) || entries.has(name) || entries.size >= 100_000 ||
@@ -159,6 +159,6 @@ export function unpackRelease(archive: Buffer, target: string): void {
       }
     }
     fs.mkdirSync(target, {recursive: true, mode: 0o700});
-    tar.x({file, cwd: target, sync: true, strict: true, preservePaths: false, noChmod: true, noMtime: true});
+    tar.extractSync({file, cwd: target, strict: true, preservePaths: false, chmod: false, noMtime: true});
   } finally { fs.rmSync(temporary, {recursive: true, force: true}); }
 }

@@ -11,7 +11,7 @@ const tar = require('tar');
 const output = path.resolve(process.argv[2] ?? 'coverage/release');
 const target = `${process.platform}-${process.arch}`;
 if (!['linux-x64','linux-arm64','darwin-x64','darwin-arm64'].includes(target)) throw new Error('Package on a native supported Linux/macOS architecture.');
-if (process.versions.node !== '24.22.3') throw new Error('Release packaging requires the pinned Node 24.22.3 runtime.');
+if (process.versions.node !== '24.24.0') throw new Error('Release packaging requires the pinned Node 24.24.0 runtime.');
 const run = (cmd,args) => { const r = spawnSync(cmd,args,{cwd:root,stdio:'inherit'}); if(r.status !== 0) throw new Error(`${cmd} failed`); };
 const commit = spawnSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).stdout.trim();
 if (!/^[a-f0-9]{40,64}$/.test(commit)) throw new Error('Packaging requires an immutable Git commit.');
@@ -34,7 +34,7 @@ const build = {id:`${version}-${commit}`,version,commit,nodeVersion:process.vers
 fs.writeFileSync(path.join(stage,'build-identity.json'),JSON.stringify(build,null,2));
 for(const app of ['openassist-cli','openassistd']) run(path.join(stage,'runtime','bin','node'),[path.join(stage,'apps',app,'dist','index.js'),'--help']);
 const file = `openassist-${version}-${target}.tar.gz`;
-tar.c({gzip:true,sync:true,file:path.join(output,file),cwd:stage,portable:true},fs.readdirSync(stage));
+tar.createSync({gzip:true,file:path.join(output,file),cwd:stage,portable:true},fs.readdirSync(stage));
 const bytes = fs.readFileSync(path.join(output,file));
 const artifact = {platform:process.platform,arch:process.arch,file,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length};
 artifact.requirements = process.platform === 'linux' ? {minimumOs:'Linux 4.18',libc:'glibc >=2.28'} : {minimumOs:'macOS 13.5'};

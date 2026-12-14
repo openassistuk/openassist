@@ -242,9 +242,9 @@ Historical ExecPlans retain dated decisions, checks and unresolved certification
 
 Setup readiness rejects malformed bind addresses before network probing; see [invalid bind address repair](operations/common-troubleshooting.md#invalid-bind-address). The [Dependabot follow-up ExecPlan](execplans/dependabot-follow-up-2026-09.md) tracks Node 24 type policy and post-modernization updates.
 
-OpenAssist requires Node.js `>=24.22.3 <25`. Existing Node 22 installs must update their shell and service runtime before upgrading OpenAssist. Follow the [backup, service verification and rollback procedure](operations/upgrade-and-rollback.md#node-24-runtime-migration); saved configuration, model IDs, credentials and conversations are preserved.
+Current source builds require Node.js `>=24.24.0 <25`; packaged releases carry their own runtime. Existing source hosts on older Node versions must update both shell and service runtimes before using the new source release. Follow the [backup, service verification and rollback procedure](operations/upgrade-and-rollback.md#node-24-runtime-migration); saved configuration, model IDs, credentials and conversations are preserved.
 
-pnpm 12.21.0 ships a native executable. Bootstrap and CI install it through npm with `--allow-scripts=pnpm`; Corepack is no longer used. Workspace build permissions remain explicitly listed in `pnpm-workspace.yaml` under `allowBuilds`. Dependency audits invoke the package-manager executable directly on Linux, macOS and Windows and retain both complete JSON reports under `coverage/audit`.
+pnpm 12.29.0 ships a native executable. Bootstrap and CI install it through npm with `--allow-scripts=pnpm`; Corepack is no longer used. Workspace build permissions remain explicitly listed in `pnpm-workspace.yaml` under `allowBuilds`. Dependency audits invoke the package-manager executable directly on Linux, macOS and Windows and retain both complete JSON reports under `coverage/audit`.
 
 Current provider choices, route-specific reasoning modes, Claude output budgets and verified source dates are documented in [model compatibility](providers/model-compatibility.md). The [current-model ExecPlan](execplans/current-provider-models-2026-09.md) records the implementation and verification evidence.
 
@@ -253,6 +253,7 @@ Provider/authentication/channel maintenance: [current dependency and harness rea
 ## Managed release lifecycle
 
 - [Release maintenance](operations/release-maintenance.md): signed packaging, private runtime, publication prerequisites and four-platform verification.
+- [v0.2.8 maintenance candidate](releases/v0.2.8.md): pending tar/runtime/dependency security maintenance, explicit source-runtime migration and publication/verification gates.
 - [v0.2.7 maintenance notes](releases/v0.2.7.md): current signed Node security/SDK/tooling maintenance release, explicit update/rollback guidance and four-target public verification.
 - [v0.2.6 maintenance notes](releases/v0.2.6.md): earlier signed dependency/decoder/CI maintenance release, retained context/auth/lifecycle contracts, explicit update/rollback guidance and four-target public verification.
 - [v0.2.5 release notes](releases/v0.2.5.md): earlier immutable context release, manual `/compact`, automatic-compaction control, independent permanent-memory extraction and explicit compatibility/rollback limits; public installation passes all four targets.

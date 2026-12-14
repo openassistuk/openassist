@@ -78,7 +78,7 @@ describe("verified lifecycle releases",()=>{
   });
   it("round-trips a portable archive and refuses overwrite/truncation",async()=>{
     const root=temp();const source=path.join(root,"source");fs.mkdirSync(source);fs.writeFileSync(path.join(source,"file.txt"),"content");
-    const archive=path.join(root,"test.tar.gz");await tar.c({cwd:source,file:archive,gzip:true},["file.txt"]);
+    const archive=path.join(root,"test.tar.gz");await tar.create({cwd:source,file:archive,gzip:true},["file.txt"]);
     const data=fs.readFileSync(archive);const target=path.join(root,"unpacked");
     unpackRelease(data,target);expect(fs.readFileSync(path.join(target,"file.txt"),"utf8")).toBe("content");
     expect(()=>unpackRelease(data,target)).toThrow("already exists");
@@ -88,7 +88,7 @@ describe("verified lifecycle releases",()=>{
   it("rejects an escaping symbolic link before extracting any file",async()=>{
     if(process.platform === "win32") return;
     const root=temp();fs.symlinkSync("../../outside",path.join(root,"bad"));
-    const archive=path.join(root,"bad.tar.gz");await tar.c({cwd:root,file:archive,gzip:true},["bad"]);
+    const archive=path.join(root,"bad.tar.gz");await tar.create({cwd:root,file:archive,gzip:true},["bad"]);
     expect(()=>unpackRelease(fs.readFileSync(archive),path.join(root,"out"))).toThrow("escapes");
     expect(fs.existsSync(path.join(root,"out"))).toBe(false);
   });
@@ -224,12 +224,29 @@ describe("verified lifecycle releases",()=>{
       const root=temp();expect(()=>unpackRelease(archive(entries),path.join(root,"out")),JSON.stringify(entries)).toThrow();expect(fs.existsSync(path.join(root,"out"))).toBe(false);
     }
   });
+  it("rejects malformed PAX sizes and forged multiline paths before creating output",()=>{
+    const paxRecord=(key:string,value:string)=>{
+      const body=`${key}=${value}\n`;
+      let length=Buffer.byteLength(body)+2;
+      while(Buffer.byteLength(`${length} ${body}`)!==length)length=Buffer.byteLength(`${length} ${body}`);
+      return Buffer.from(`${length} ${body}`);
+    };
+    for(const record of [paxRecord("size","Infinity"),paxRecord("size","NaN"),paxRecord("size","-1"),paxRecord("path","safe.txt\npath=../escape")]){
+      const metadata=new tar.Header({path:"PaxHeader",type:"ExtendedHeader",size:record.length,mode:0o644});metadata.encode();
+      const file=new tar.Header({path:"safe.txt",type:"File",size:0,mode:0o644});file.encode();
+      const archive=gzipSync(Buffer.concat([metadata.block,record,Buffer.alloc((512-record.length%512)%512),file.block,Buffer.alloc(1024)]));
+      const root=temp(),out=path.join(root,"out");
+      expect(()=>unpackRelease(archive,out)).toThrow();
+      expect(fs.existsSync(out)).toBe(false);
+      expect(fs.existsSync(path.join(root,"escape"))).toBe(false);
+    }
+  });
   it.skipIf(process.platform==="win32")("retains ordinary internal package links and hardlinks",async()=>{
     const root=temp();const source=path.join(root,"source");fs.mkdirSync(path.join(source,"store","pkg"),{recursive:true});fs.mkdirSync(path.join(source,"modules"));
     fs.writeFileSync(path.join(source,"store","pkg","index.js"),"legitimate package");
     fs.symlinkSync("../store/pkg",path.join(source,"modules","pkg"));
     fs.linkSync(path.join(source,"store","pkg","index.js"),path.join(source,"copy.js"));
-    const archive=path.join(root,"good.tar.gz");await tar.c({cwd:source,file:archive,gzip:true},["store","modules","copy.js"]);
+    const archive=path.join(root,"good.tar.gz");await tar.create({cwd:source,file:archive,gzip:true},["store","modules","copy.js"]);
     const out=path.join(root,"out");unpackRelease(fs.readFileSync(archive),out);
     expect(fs.readFileSync(path.join(out,"modules","pkg","index.js"),"utf8")).toBe("legitimate package");
     expect(fs.readFileSync(path.join(out,"copy.js"),"utf8")).toBe("legitimate package");

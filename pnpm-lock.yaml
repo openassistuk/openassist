@@ -477,8 +477,8 @@ importers:
         specifier: workspace:*
         version: link:../providers-shared
       openai:
-        specifier: ^7.72.0
-        version: 7.72.0(undici@6.29.1)(ws@8.23.2)(zod@4.6.7)
+        specifier: ^7.73.0
+        version: 7.73.0(undici@6.29.1)(ws@8.23.2)(zod@4.6.7)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -498,8 +498,8 @@ importers:
         specifier: workspace:*
         version: link:../providers-shared
       openai:
-        specifier: ^7.72.0
-        version: 7.72.0(undici@6.29.1)(ws@8.23.2)(zod@4.6.7)
+        specifier: ^7.73.0
+        version: 7.73.0(undici@6.29.1)(ws@8.23.2)(zod@4.6.7)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -519,8 +519,8 @@ importers:
         specifier: workspace:*
         version: link:../providers-shared
       openai:
-        specifier: ^7.72.0
-        version: 7.72.0(undici@6.29.1)(ws@8.23.2)(zod@4.6.7)
+        specifier: ^7.73.0
+        version: 7.73.0(undici@6.29.1)(ws@8.23.2)(zod@4.6.7)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -534,8 +534,8 @@ importers:
         specifier: workspace:*
         version: link:../providers-shared
       openai:
-        specifier: ^7.72.0
-        version: 7.72.0(undici@6.29.1)(ws@8.23.2)(zod@4.6.7)
+        specifier: ^7.73.0
+        version: 7.73.0(undici@6.29.1)(ws@8.23.2)(zod@4.6.7)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -2328,8 +2328,8 @@ packages:
     resolution: {integrity: sha512-++Zlftm0kVLPmzC06t6epuWmcRMDbI4z5P3NNX979WA/k23+NtSOynEGzsVfZwguKw2mi5umVgnBlJQMwRz4Pg==}
     engines: {node: '>=20'}
 
-  openai@7.72.0:
-    resolution: {integrity: sha512-/izgOUJSZyWCQSiQ5rQRVDC2MUUm7cb7+nONaInzetMQ6/XObIXceVcbNUNFqsdCY4rMYqfkpffrfgo8sZv1jg==}
+  openai@7.73.0:
+    resolution: {integrity: sha512-Tf1CCqiqCPKcBH+jImoXRZZWvBDX1g2Y6+V1+MFlI604IYbV7U5qHc2Aad7Vew/FXBsVNbRdF8Uk/c9DmjF1tA==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@aws-sdk/credential-provider-node': '>=3.972.0 <4'
@@ -4286,7 +4286,7 @@ snapshots:
       powershell-utils: 0.2.1
       wsl-utils: 1.0.1
 
-  openai@7.72.0(undici@6.29.1)(ws@8.23.2)(zod@4.6.7):
+  openai@7.73.0(undici@6.29.1)(ws@8.23.2)(zod@4.6.7):
     optionalDependencies:
       undici: 6.29.1
       ws: 8.23.2

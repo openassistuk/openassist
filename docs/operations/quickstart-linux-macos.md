@@ -8,7 +8,7 @@ Source context byte caps apply to prepared provider payloads. Raw history and di
 
 Source recovery can compact oversized older image history in bounded chunks while preserving the full current request. Summary sources use aggregate historical excerpt budgets, and generation respects exact model output limits and compatible saved thinking settings. Repair irreducible budget failures through wizard and the [troubleshooting runbook](common-troubleshooting.md).
 
-Signed [v0.2.7](../releases/v0.2.7.md) delivers private Node 24.22.3 security fixes and SDK/tooling maintenance while retaining model-aware context, manual `/compact`, automatic-compaction controls and earlier Anthropic/security repairs. Saved model choices remain intact. The [release evidence](../execplans/stable-0.2.7-release.md) confirms protected publication, independent signatures/digests and public installation on all four supported targets; live provider/account and replacement-host testing remain unverified separately.
+Signed [v0.2.8](../releases/v0.2.8.md) delivers private Node 24.24.0, tar 8.1.7 and dependency security repairs while preserving context controls, saved models and provider policy. The [release evidence](../execplans/maintenance-0.2.8-2026-12-12.md) records exact-main checks, protected signing, independent signatures/digests and successful public installation on all four targets. Live provider/account and replacement-host certification remain separate.
 
 After packaged installation, open a new shell so its saved PATH block takes effect. If `openassist` is not yet found, run `~/.local/bin/openassist setup`; the installer also prints this fallback. Existing or edited shell-profile blocks are preserved rather than overwritten.
 
@@ -63,7 +63,7 @@ Install the published packaged stable release:
 curl -fsSL https://raw.githubusercontent.com/openassistuk/openassist/main/install.sh | bash
 ```
 
-To pin this release, use `bash -s -- --version 0.2.7` in the piped installer. For source development, explicitly build main instead:
+To pin this release, use `bash -s -- --version 0.2.8` in the piped installer. For source development, explicitly build main instead:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/openassistuk/openassist/main/install.sh | bash -s -- --source --ref main

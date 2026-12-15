@@ -5,6 +5,9 @@ export default defineConfig({
     include: ["tests/vitest/**/*.test.ts"],
     environment: "node",
     globals: true,
+    // Real SQLite migrations/WAL writes contend on hosted Windows disks, especially under coverage.
+    // Keep every persistence fixture and deadline while bounding concurrent test-file I/O.
+    fileParallelism: process.platform !== "win32",
     coverage: {
       provider: "v8",
       reporter: ["text", "html", "lcov", "json-summary"],

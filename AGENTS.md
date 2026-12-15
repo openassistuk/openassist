@@ -421,6 +421,8 @@ Release-notes policy:
 
 ## Testing and CI Rules
 
+Vitest runs one test file at a time on Windows (`fileParallelism: false`) to bound contention between real SQLite migrations/WAL writes, including coverage. Linux/macOS retain normal file parallelism. Preserve intra-test concurrency, real persistence/reopen fixtures, all test/hook deadlines and coverage scope/thresholds; do not replace this resource budget with timeout increases or retries.
+
 Local minimum before merge:
 
 ```bash
@@ -484,7 +486,7 @@ A change is done only when all are true:
 
 Baileys 6.7.24 uses optional `audio-decode` as an alias to pinned `@audio/decode@4.2.0`. Keep its exact-version pnpm patch consuming `channelData[0]`, declared optional dependency and scoped peer-version compatibility rule together. A plain rename breaks the older `getChannelData()` expectation. Preserve byte-exact waveform tests for buffer/file/stream inputs, bounded malformed-input degradation and lazy MP3/FLAC/Opus/Vorbis WASM initialization. Portable artifact smoke must exercise the deployed graph; new decoder formats do not grant new channel capabilities. Revalidate or remove the patch when advancing Baileys; never broadly ignore peer errors or suppress advisories.
 
-Candidate root/CLI/daemon versions are `0.2.8`; keep [candidate notes](docs/releases/v0.2.8.md), changelog and [maintenance/release evidence](docs/execplans/maintenance-0.2.8-2026-12-12.md) synchronized. Source/CI/private packaging use Node >=24.24.0 <25, exact Anthropic SDK 1.20.0 with API version 2023-06-01, paired Vitest/coverage-v8 5.1.2 and pnpm 12.29.0. Keep public availability on verified signed v0.2.7 until protected 0.2.8 publication and all four public-install targets succeed. Do not infer live-provider certification from source or artifact checks.
+Published root/CLI/daemon versions are `0.2.8`; keep [release notes](docs/releases/v0.2.8.md), changelog and [maintenance/release evidence](docs/execplans/maintenance-0.2.8-2026-12-12.md) synchronized. Source/CI/private packaging use Node >=24.24.0 <25, exact Anthropic SDK 1.20.0 with API version 2023-06-01, paired Vitest/coverage-v8 5.1.2 and pnpm 12.29.0. Reviewed #108/main/tag d6f46cf passes all four scheduled workflows on attempt 1, including Windows without retries. Protected publication 49420364758 attempt 2 and all four public-install targets pass; both signatures/all sixteen digests independently verify. Only exact v0.2.8 was authorized, with reviewers, all nine older policies and v0.2.7 tag/assets unchanged. Keep publication proof separate from later availability-doc merge checks and live-provider certification.
 
 The immutable signed [v0.2.7 release](docs/releases/v0.2.7.md) targets PR #100/main b6ef8a7. Its [publication evidence](docs/execplans/stable-0.2.7-release.md) retains exact-main CI/full CodeQL, protected publication 44787107926 attempt 1, both signatures/all sixteen digests and all four public-install targets. Its later #101/#102/#103 documentation/test closeout is complete; older policies/reviewers and v0.2.6 tag/assets remain unchanged. Historical withdrawn advisories, runner delays and retries remain separate evidence. Never move an existing release tag or replace its signed assets.
 

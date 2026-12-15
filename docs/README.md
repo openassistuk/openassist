@@ -1,6 +1,6 @@
 # OpenAssist Documentation
 
-The signed [0.2.7 maintenance release](releases/v0.2.7.md) delivers private Node 24.22.3 security fixes, reviewed SDK/channel updates, paired Vitest/coverage-v8 5.1.0 and pnpm 12.21.0. Anthropic counting/inference retain API version 2023-06-01 and existing auth/replay/telemetry boundaries. The [publication evidence](execplans/stable-0.2.7-release.md) records exact-main CI/full CodeQL and zero audits, protected signing, both independent signatures/all sixteen digests and all four public-install targets in 44787107926 attempt 1. The default installer selects v0.2.7; older signed assets remain immutable and live account/provider certification remains separate.
+The signed [0.2.8 maintenance release](releases/v0.2.8.md) delivers private Node 24.24.0, tar 8.1.7 and dependency security repairs, reviewed SDK updates, paired Vitest/coverage-v8 5.1.2 and pnpm 12.29.0. The [maintenance/release evidence](execplans/maintenance-0.2.8-2026-12-12.md) records reviewed #108/main d6f46cf, exact-main CI/full CodeQL and zero audits, protected publication [49420364758](https://github.com/openassistuk/openassist/actions/runs/49420364758) attempt 2, both independent signatures/all sixteen digests and all four public-install targets. The default installer selects v0.2.8; existing installations require an explicit update. Older signed assets remain immutable and live account/provider/channel certification remains separate.
 
 The earlier signed [0.2.6 maintenance release](releases/v0.2.6.md) delivers dependency audit repairs, optional decoder compatibility and reliable release/startup tests. Its [maintenance plan](execplans/maintenance-0.2.6-2026-11-03.md) and [publication evidence](execplans/stable-0.2.6-release.md) separate local/PR checks, exact-main CI/full CodeQL, protected signing, independent signatures/digests and all four public-install targets. The default installer selected v0.2.6 until verified v0.2.7 publication; older signed packages remain immutable and existing installations need an explicit update. Live provider/account and replacement-host testing remain separate and unverified.
 
@@ -24,7 +24,7 @@ For packaged shell PATH setup, see the platform installation guides. For dedicat
 
 Recommended operator flow:
 
-1. Start with the [README quickstart](../README.md#start-here) for installation and first reply. Detailed changes are in the [changelog](../CHANGELOG.md) and [release notes](releases/v0.2.7.md).
+1. Start with the [README quickstart](../README.md#start-here) for installation and first reply. Detailed changes are in the [changelog](../CHANGELOG.md) and [release notes](releases/v0.2.8.md).
 2. Run bare `openassist setup` and choose `First-time setup`.
 3. Confirm `openassist doctor` and `openassist service health`.
 4. Use `openassist setup wizard` only for advanced changes.
@@ -253,8 +253,8 @@ Provider/authentication/channel maintenance: [current dependency and harness rea
 ## Managed release lifecycle
 
 - [Release maintenance](operations/release-maintenance.md): signed packaging, private runtime, publication prerequisites and four-platform verification.
-- [v0.2.8 maintenance candidate](releases/v0.2.8.md): pending tar/runtime/dependency security maintenance, explicit source-runtime migration and publication/verification gates.
-- [v0.2.7 maintenance notes](releases/v0.2.7.md): current signed Node security/SDK/tooling maintenance release, explicit update/rollback guidance and four-target public verification.
+- [v0.2.8 maintenance notes](releases/v0.2.8.md): current signed tar/runtime/dependency security maintenance, explicit updates and verified four-target public installation.
+- [v0.2.7 maintenance notes](releases/v0.2.7.md): earlier signed Node security/SDK/tooling maintenance release, explicit update/rollback guidance and four-target public verification.
 - [v0.2.6 maintenance notes](releases/v0.2.6.md): earlier signed dependency/decoder/CI maintenance release, retained context/auth/lifecycle contracts, explicit update/rollback guidance and four-target public verification.
 - [v0.2.5 release notes](releases/v0.2.5.md): earlier immutable context release, manual `/compact`, automatic-compaction control, independent permanent-memory extraction and explicit compatibility/rollback limits; public installation passes all four targets.
 - [v0.2.4 patch notes](releases/v0.2.4.md): earlier immutable Anthropic reliability/dependency patch, with dated four-target public installation and explicit update guidance. Live Anthropic account testing remains deferred.

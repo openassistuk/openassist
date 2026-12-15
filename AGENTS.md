@@ -421,6 +421,8 @@ Release-notes policy:
 
 ## Testing and CI Rules
 
+Vitest runs one test file at a time on Windows (`fileParallelism: false`) to bound contention between real SQLite migrations/WAL writes, including coverage. Linux/macOS retain normal file parallelism. Preserve intra-test concurrency, real persistence/reopen fixtures, all test/hook deadlines and coverage scope/thresholds; do not replace this resource budget with timeout increases or retries.
+
 Local minimum before merge:
 
 ```bash

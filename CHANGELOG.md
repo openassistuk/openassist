@@ -6,6 +6,8 @@ The format follows Keep a Changelog conventions. Release preparation and actual 
 
 ## [Unreleased]
 
+- Run Windows Vitest files one at a time to bound competing real SQLite migrations/WAL writes during ordinary and coverage runs. Keep all persistence/restart fixtures, assertions, deadlines, audit gates and coverage scope/thresholds. This source CI follow-up follows signed v0.2.8 publication; its immutable packages and other platforms' file parallelism are unchanged.
+
 ## [0.2.8] - 2026-12-14
 
 - Publish signed stable v0.2.8 at 2026-12-14T23:52:11Z from reviewed #108/main/tag d6f46cf with sixteen immutable assets. Exact-main CI/full CodeQL and fresh service/lifecycle checks pass attempt 1, including Windows without a retry. Protected publication 49420364758 passes attempt 2; preserve attempt 1's unassigned Apple Silicon job and skipped signing/publication separately. All four public-install targets pass on their first execution. Both production signatures/all sixteen digests independently verify; only exact v0.2.8 is added to the release environment, preserving reviewers, nine older policies and v0.2.7 tag/assets. All 44 original dependency alerts close through the repaired graph; no alert is dismissed. Optional Inquirer 9/OpenAI 7.73 feature upgrades are deliberately deferred.

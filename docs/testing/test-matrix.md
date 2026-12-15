@@ -103,6 +103,8 @@ Node integration gate (`pnpm test:coverage:node`):
 
 ## Coverage Scope
 
+`vitest.config.ts` uses one test-file worker on Windows through `fileParallelism: false`, for both ordinary and coverage runs. Parallel real SQLite migrations/WAL writes otherwise contend on hosted disks and can exceed fixture deadlines during coverage. Linux/macOS keep normal file parallelism. Every persistence/reopen fixture and intra-test concurrency case remains active; no hook/test deadline, coverage scope, threshold or audit gate changes. This source CI follow-up occurs after immutable v0.2.8 publication; its failed initial documentation-head Windows run and replacement-head results are recorded separately in the [maintenance plan](../execplans/maintenance-0.2.8-2026-12-12.md) and PR #113 validation.
+
 Vitest coverage is intentionally targeted and currently measures:
 
 - `apps/openassist-cli/src/lib/**/*.ts`

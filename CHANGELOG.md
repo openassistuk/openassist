@@ -6,11 +6,13 @@ The format follows Keep a Changelog conventions. Release preparation and actual 
 
 ## [Unreleased]
 
-## [0.2.9] - In preparation
+## [0.2.9] - 2026-12-31
+
+- Publish signed stable [v0.2.9](https://github.com/openassistuk/openassist/releases/tag/v0.2.9) from [#118](https://github.com/openassistuk/openassist/pull/118) at `6d5f003`. All four public installation targets passed in [verification-only run 52999397738](https://github.com/openassistuk/openassist/actions/runs/52999397738). Both signatures and the sizes and SHA-256 digests of all sixteen assets were verified independently.
 
 - Fresh OpenAI and Codex setups suggest `gpt-6.2-sol` with `xhigh`. Try `gpt-6.3-astra` for demanding work or `gpt-6.1-terra` for speed. Existing model IDs and saved effort, including omission, are preserved. Fresh Anthropic setups suggest `claude-opus-5-6`. Alternatives include `claude-sonnet-5-6`, `claude-fable-5-2` and `claude-haiku-5-5`. The catalog also recognizes `claude-mythos-5-2` for approved accounts. Setup, status and validation enforce model-specific modes, effort and limits. New retirement notices guide explicit repairs and leave saved IDs intact.
 
-- Update tar to 8.2.3 for archive symlink and Windows path handling. Keep signature verification and validate the full link graph before extraction. Update Axios to 1.23.0 for WhatsApp request handling, ws to 8.23.4 for frame and decompression limits, and semver to 7.8.6 for range parsing. Older signed packages require an explicit update after publication.
+- Update tar to 8.2.3 for archive symlink and Windows path handling. Keep signature verification and validate the full link graph before extraction. Update Axios to 1.23.0 for WhatsApp request handling, ws to 8.23.4 for frame and decompression limits, and semver to 7.8.6 for range parsing. Older signed packages require an explicit update.
 - Update Vite to 8.4.6 for development server security and coverage tooling to glob 15.0.20, minimatch 11.0.31 and @isaacs/nonrecursive-glob-match 1.1.14 for filtering and resource limits. Retain the coverage scope, thresholds and all dependency audit checks.
 - Refresh Inquirer prompts to 10.0.3, cron-parser to 5.12.1, Discord.js to 14.29.0, grammY to 1.48.1, OpenAI to 7.82.1 and Anthropic to 1.25.0. Preserve setup defaults, masked credentials, configured models, explicit Anthropic API version and tool permissions. Align source bootstrap and CI on pnpm 12.31.0 with TypeScript 7.1.2 and tsx 4.23.18.
 - Run Windows Vitest files one at a time to bound competing real SQLite migrations/WAL writes during ordinary and coverage runs. Keep all persistence/restart fixtures, assertions, deadlines, audit gates and coverage scope/thresholds. This source CI follow-up follows signed v0.2.8 publication; its immutable packages and other platforms' file parallelism are unchanged.

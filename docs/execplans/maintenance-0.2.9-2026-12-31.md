@@ -4,7 +4,7 @@ Maintain this living document under [.agents/PLANS.md](../../.agents/PLANS.md).
 
 ## Purpose / Big Picture
 
-Remove vulnerable dependencies from source builds and ship signed Linux and macOS packages. Operators should be able to install the stable release or upgrade explicitly, verify both binaries report 0.2.9 and keep their data. Until publication and public verification, the existing signed 0.2.8 remains the documented stable target.
+Remove vulnerable dependencies from source builds and ship signed Linux and macOS packages. Operators should be able to install the stable release or upgrade explicitly, verify both binaries report 0.2.9 and keep their data. Signed 0.2.9 is now the default stable target. Existing installations require an explicit update.
 
 ## Progress
 
@@ -13,9 +13,9 @@ Remove vulnerable dependencies from source builds and ship signed Linux and macO
 - [x] (2026-12-31 14:41Z) Dependency-only d1f8f64 passed pnpm verify:all. Vitest passed 692 with one skip, Node passed 273 with six skips. Both audits returned zero.
 - [x] (2026-12-31 14:46Z) Add the requested model refresh on #118. Six targeted files exposed two stale expectations for the GPT-4o lifecycle and the newly seeded Sol. Correct both and pass 124 focused checks. The dependency-only PR checks passed, including Apple Silicon.
 - [x] (2026-12-31 14:48Z) Repair the Codex login and label fixtures after the full run exposed three assertions that assumed no GPT-5.6 Terra deprecation. Eight Vitest and ten Node checks pass.
-- [ ] Verify the combined changes locally and on the final PR head. Record exact results in the PR before merge.
-- [ ] Verify the reviewed pull request, obtain the protected merge, check exact-main CI and CodeQL, service and lifecycle jobs, alerts and remaining bot work.
-- [ ] Publish from the reviewed tag, verify public installations and signatures, then reconcile availability and record final checks.
+- [x] (2026-12-31 15:53Z) Verify combined de90343 locally and on [PR #118](https://github.com/openassistuk/openassist/pull/118). The maintainer merged it as [`6d5f003`](https://github.com/openassistuk/openassist/commit/6d5f003179140a6b3ab8a7dbcb653b88499302a8) with the same tree.
+- [x] (2026-12-31 16:03Z) Verify first-attempt main checks, all audits, alert closure and superseded dependency PRs.
+- [x] (2026-12-31 16:30Z) Publish the annotated tag, verify latest stable, signatures, all public installs and asset digests, and reconcile availability.
 
 ## Surprises & Discoveries
 
@@ -24,6 +24,8 @@ Remove vulnerable dependencies from source builds and ship signed Linux and macO
 pnpm 12.31.0 reported two unmatched overrides. Axios now requires follow-redirects ^1.16.2 and glob requires minimatch ^11.0.31. Removing those two general overrides leaves only 1.16.2 and 11.0.31 respectively. Keep both test-exclude overrides and the lockfile tests.
 
 The [first combined CI run](https://github.com/openassistuk/openassist/actions/runs/52984587244) on 94545f9 reproduced three local failures. Preserve the zero-warning login assertions using current GPT-6.1 Terra. Keep GPT-5.6 Terra in display tests to assert the exact warning and replacement. No production warning was suppressed.
+
+GitHub cancelled the [first PR macOS allocation](https://github.com/openassistuk/openassist/actions/runs/52984817715/job/164052617656) before assigning a runner. Only [that job](https://github.com/openassistuk/openassist/actions/runs/52984817715/job/164060709574) was requeued and passed in PR CI attempt two. The subsequent main run needed no retries on any platform.
 
 ## Decision Log
 
@@ -35,7 +37,19 @@ On December 31 the user expanded 0.2.9 to include current conversational models.
 
 ## Outcomes & Retrospective
 
-The baseline failed as expected. The existing lifecycle archive suite passed 23 tests with one platform skip and the audit harness passed seven. This isolates the dependency findings from existing behavior. The updated checkout passed pnpm install --frozen-lockfile without warnings, ten dependency checks and 24 focused release/bootstrap tests with one Windows skip. Both audit summaries are zero at every severity. Hosted and publication evidence still require separate verification.
+The baseline failed as expected. The existing lifecycle archive suite passed 23 tests with one platform skip and the audit harness passed seven. This isolates the dependency findings from existing behavior. The updated checkout passed pnpm install --frozen-lockfile without warnings, ten dependency checks and 24 focused release/bootstrap tests with one Windows skip. Both audit summaries are zero at every severity.
+
+Local pnpm verify:all passed on de90343 with 718 Vitest passes and one skip, 273 Node passes and six skips, and both audits clean. Line and branch coverage reached 85.61% and 76.44% for Vitest and 79.94% and 73.79% for Node. All thirteen applicable PR checks passed, including [CI](https://github.com/openassistuk/openassist/actions/runs/52984817715), [CodeQL](https://github.com/openassistuk/openassist/actions/runs/52984817689), [native packages and the signing contract](https://github.com/openassistuk/openassist/actions/runs/52984817704) and [live launchd](https://github.com/openassistuk/openassist/actions/runs/52984817697). PR analysis 2522088939 returned zero results. There were no unresolved review threads or open code alerts on the branch or PR.
+
+[CI](https://github.com/openassistuk/openassist/actions/runs/52994421578), [CodeQL](https://github.com/openassistuk/openassist/actions/runs/52994421491), [Service Smoke](https://github.com/openassistuk/openassist/actions/runs/52994506492) and [Lifecycle E2E Smoke](https://github.com/openassistuk/openassist/actions/runs/52994510644) passed all ten jobs on attempt one. Linux, macOS and Windows each reported zero production and full audit findings. Main CodeQL analysis 2522412765 returned zero results, warnings or errors. GitHub marked Dependabot alerts 153 through 158 fixed. The merged versions cover #115, #116 and #117, all now closed. Dependency, code and secret scanning each showed zero open alerts.
+
+The annotated v0.2.9 tag object `6422181078ed85bc135da07cf258fbdf1940d44c` resolves to `6d5f003179140a6b3ab8a7dbcb653b88499302a8`. At 2026-12-31T16:11:02Z GitHub published [v0.2.9](https://github.com/openassistuk/openassist/releases/tag/v0.2.9) as the latest stable release.
+
+All four native packages, Linux verification and service activation, the signing contract and protected publication passed in [publication 52995861299](https://github.com/openassistuk/openassist/actions/runs/52995861299). The workflow concluded with a failure when GitHub [cancelled Apple Silicon installation](https://github.com/openassistuk/openassist/actions/runs/52995861299/job/164093634386) after 15 minutes without a runner. No test steps ran on that target. The other three installs passed. A separate [verification-only run 52999397738](https://github.com/openassistuk/openassist/actions/runs/52999397738) passed on all four targets on attempt one with packaging, signing and publication skipped. The assets were unchanged.
+
+Public tests installed by stable channel and exact version, checked update plans and preserved data through uninstall on Linux glibc and macOS, both x64 and arm64. Both production signatures verified against `release-public.pem`. All twelve payload sizes and SHA-256 digests matched the signed index, manifest and GitHub. The four metadata downloads also matched GitHub. Only exact `v0.2.9` was added to the release environment. Reviewers, ten older policies, the v0.2.8 tag and its assets were unchanged. Paid provider calls, live account and channel tests and replacement-host certification were outside this release.
+
+The availability PR records its own checks and the subsequent main reconciliation separately from this immutable release.
 
 ## Context and Orientation
 
@@ -78,3 +92,5 @@ The candidate pnpm-lock.yaml blob 0c47ed0ba0d48adafdf36fedc903a128b5d313d8 resol
 Revision 2026-12-31 records scope, baseline and release gates before implementation. The second revision records resolved versions and warning-free installation after removing obsolete overrides.
 
 Revision 2026-12-31 adds model verification to the same release PR at the user’s request.
+
+Revision 2026-12-31 16:30Z records the protected merge, publication and independent verification and closes the release milestones.

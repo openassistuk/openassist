@@ -12,6 +12,7 @@ Remove vulnerable dependencies from source builds and ship signed Linux and macO
 - [x] (2026-12-31 14:35Z) Align the candidate, tests, notes and source toolchain. Frozen install and focused checks pass and production/full audits are zero.
 - [x] (2026-12-31 14:41Z) Dependency-only d1f8f64 passed pnpm verify:all. Vitest passed 692 with one skip, Node passed 273 with six skips. Both audits returned zero.
 - [x] (2026-12-31 14:46Z) Add the requested model refresh on #118. Six targeted files exposed two stale expectations for the GPT-4o lifecycle and the newly seeded Sol. Correct both and pass 124 focused checks. The dependency-only PR checks passed, including Apple Silicon.
+- [x] (2026-12-31 14:48Z) Repair the Codex login and label fixtures after the full run exposed three assertions that assumed no GPT-5.6 Terra deprecation. Eight Vitest and ten Node checks pass.
 - [ ] Verify the combined changes locally and on the final PR head. Record exact results in the PR before merge.
 - [ ] Verify the reviewed pull request, obtain the protected merge, check exact-main CI and CodeQL, service and lifecycle jobs, alerts and remaining bot work.
 - [ ] Publish from the reviewed tag, verify public installations and signatures, then reconcile availability and record final checks.
@@ -21,6 +22,8 @@ Remove vulnerable dependencies from source builds and ship signed Linux and macO
 [Scheduled CI](https://github.com/openassistuk/openassist/actions/runs/52965606796) and local audits agree on seven production and fourteen full findings. Dependabot reports only six. [Service Smoke](https://github.com/openassistuk/openassist/actions/runs/52975441660) and [#117 packaging](https://github.com/openassistuk/openassist/actions/runs/52657102188) separately failed to acquire a macOS ARM runner, with no test executed in those jobs. Code and secret scanning returned no open alerts.
 
 pnpm 12.31.0 reported two unmatched overrides. Axios now requires follow-redirects ^1.16.2 and glob requires minimatch ^11.0.31. Removing those two general overrides leaves only 1.16.2 and 11.0.31 respectively. Keep both test-exclude overrides and the lockfile tests.
+
+The [first combined CI run](https://github.com/openassistuk/openassist/actions/runs/52984587244) on 94545f9 reproduced three local failures. Preserve the zero-warning login assertions using current GPT-6.1 Terra. Keep GPT-5.6 Terra in display tests to assert the exact warning and replacement. No production warning was suppressed.
 
 ## Decision Log
 

@@ -10,7 +10,9 @@ Remove vulnerable dependencies from source builds and ship signed Linux and macO
 
 - [x] (2026-12-31 14:31Z) Reproduce the failing audits on clean main 7d23e60 and trace all affected copies. Inspect #115, #116 and #117, runner failures and current protections.
 - [x] (2026-12-31 14:35Z) Align the candidate, tests, notes and source toolchain. Frozen install and focused checks pass and production/full audits are zero.
-- [ ] Complete pnpm verify:all and include the final results in the PR.
+- [x] (2026-12-31 14:41Z) Dependency-only d1f8f64 passed pnpm verify:all. Vitest passed 692 with one skip, Node passed 273 with six skips. Both audits returned zero.
+- [x] (2026-12-31 14:46Z) Add the requested model refresh on #118. Six targeted files exposed two stale expectations for the GPT-4o lifecycle and the newly seeded Sol. Correct both and pass 124 focused checks. The dependency-only PR checks passed, including Apple Silicon.
+- [ ] Verify the combined changes locally and on the final PR head. Record exact results in the PR before merge.
 - [ ] Verify the reviewed pull request, obtain the protected merge, check exact-main CI and CodeQL, service and lifecycle jobs, alerts and remaining bot work.
 - [ ] Publish from the reviewed tag, verify public installations and signatures, then reconcile availability and record final checks.
 
@@ -25,6 +27,8 @@ pnpm 12.31.0 reported two unmatched overrides. Axios now requires follow-redirec
 On December 31 the maintainer requested a full patch release. Consolidate overlapping updates in one preparation PR. Keep Node 24.24.0, the tested Baileys decoder alias and patch, platform coverage, signing protection and audit policy. No suppression or timeout increase. Recheck both the PR and main before tagging.
 
 The December 31 candidate includes the updates proposed by #115, #116 and #117, using newer patches where available. Inquirer 10 removed promise cancellation and changed editable prefill and disabled choices. The CLI uses ordinary defaults, plain choices and no promise cancellation. Six stream checks passed for kept and edited inputs, confirmation, selection, password masking and Ctrl+C. The newer SDKs do not enable vendor agents or automatic resumption.
+
+On December 31 the user expanded 0.2.9 to include current conversational models. Update packages/config/src/provider-models.ts and setup, check exact limits and wire controls against the sources in docs/providers/model-compatibility.md and keep saved IDs. Use the current Sol and Opus successors for new configurations. Keep Codex capacity unverified and do not infer optional controls or access for special programs from SDK strings.
 
 ## Outcomes & Retrospective
 
@@ -69,3 +73,5 @@ At baseline the CLI used tar 8.1.7. Baileys used Axios 1.20.0 and shared ws 8.23
 The candidate pnpm-lock.yaml blob 0c47ed0ba0d48adafdf36fedc903a128b5d313d8 resolves tar 8.2.3, Axios 1.23.0, ws 8.23.4, semver 7.8.6, Vite 8.4.6, glob 15.0.20, minimatch 11.0.31 and @isaacs/nonrecursive-glob-match 1.1.14.
 
 Revision 2026-12-31 records scope, baseline and release gates before implementation. The second revision records resolved versions and warning-free installation after removing obsolete overrides.
+
+Revision 2026-12-31 adds model verification to the same release PR at the user’s request.

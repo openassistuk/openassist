@@ -55,7 +55,7 @@ openassist setup quickstart \
   --env-file "$HOME/.config/openassist/openassistd.env"
 ```
 
-Quickstart offers `Default` plus the efforts supported by the selected Codex model. GPT-6.1 Sol and GPT-6 Astra/older Sol/Luna offer `low`, `medium`, `high`, `xhigh`, and `max`; they do not offer `none`. Default omits the parameter. These choices differ from the OpenAI API route; use the [route-specific matrix](model-compatibility.md#gpt-6-settings-by-route). Codex has no `reasoningMode` field.
+Quickstart offers `Default` plus the efforts supported by the selected Codex model. GPT-6.3 Astra, GPT-6.2 Sol/Astra, GPT-6.1 Sol/Terra and GPT-6 Astra/Sol/Luna offer `low`, `medium`, `high`, `xhigh`, and `max`; they do not offer `none`. Default omits the parameter. These choices differ from the OpenAI API route; use the [route-specific matrix](model-compatibility.md#gpt-6-settings-by-route). Codex has no `reasoningMode` field.
 
 ## Manual TOML Setup
 
@@ -65,7 +65,7 @@ Provider entry:
 [[runtime.providers]]
 id = "codex-main"
 type = "codex"
-defaultModel = "gpt-6.1-sol"
+defaultModel = "gpt-6.2-sol"
 # Optional for supported Codex Responses-model families:
 reasoningEffort = "xhigh"
 ```
@@ -185,15 +185,15 @@ Start with:
 
 ## Modernization compatibility
 
-Fresh setup recommends `gpt-6.1-sol` with `xhigh` effort; Astra, Luna and older Sol are alternatives. Account/workspace rollout can limit availability; retain an available saved model until explicitly changing it. Saved `gpt-5.4` and `gpt-5.4-mini` selections are preserved but block readiness with explicit replacement guidance. Use `openassist setup wizard` to choose GPT-6.1 Sol or Luna respectively. Login and token refresh do not repair a retired model selection.
+Fresh setup recommends `gpt-6.2-sol` with `xhigh` effort; GPT-6.3 Astra, GPT-6.1 Terra, Luna and earlier GPT-6 models are alternatives. Codex has transitioned most accounts away from GPT-5.6 Sol/Terra. OpenAssist warns and allows explicit repair because some workspaces retain access. Account/workspace rollout can limit availability; retain an available saved model until explicitly changing it. Saved `gpt-5.4` and `gpt-5.4-mini` selections are preserved but block readiness with explicit replacement guidance. Use `openassist setup wizard` to choose GPT-6.2 Sol or Luna respectively. Login and token refresh do not repair a retired model selection.
 
-GPT-6.1 Sol and GPT-6 Astra/older Sol/Luna expose the documented account-login efforts low, medium, high, xhigh and max. API/Azure reasoningMode and API-only none are not exposed for these Codex selections. Ultra is client orchestration, not a supported wire effort here. Existing account headers, streaming, token refresh and bounded sequential tools remain unchanged. Availability depends on the signed-in account.
+GPT-6.3 Astra, GPT-6.2 Sol/Astra, GPT-6.1 Sol/Terra and GPT-6 Astra/Sol/Luna expose the documented account-login efforts low, medium, high, xhigh and max. API/Azure reasoningMode and API-only none are not exposed for these Codex selections. Ultra is client orchestration, not a supported wire effort here. Existing account headers, streaming, token refresh and bounded sequential tools remain unchanged. Availability depends on the signed-in account.
 
 Default effort also requests opaque reasoning for cataloged Codex models. Bounded Responses replay preserves reasoning, message phase and tool items through local persistence. A delayed 401 reuses credentials already refreshed by a concurrent turn. Browser/device authentication remains unchanged; new enterprise access-token flows are not enabled. See [harness/auth readiness](../operations/provider-channel-readiness.md).
 
 ## Related Docs
 
-Claude API credits use the [Anthropic API-key route](anthropic.md), configured with its own provider ID and optional workspace. The shared setup catalog now offers Haiku 5.5 alongside the Opus 5.5 recommendation, with model-specific thinking and output controls.
+Claude API credits use the [Anthropic API-key route](anthropic.md), configured with its own provider ID and optional workspace. The shared setup catalog now offers Haiku 5.5 alongside the Opus 5.6 recommendation, with model-specific thinking and output controls.
 
 - [OpenAI Provider](openai.md)
 - [Azure Foundry Provider](azure-foundry.md)

@@ -38,7 +38,7 @@ If you hit trouble on any of those steps, keep `docs/operations/common-troublesh
 
 ## Before You Start
 
-For Anthropic API credits, select `Anthropic (API Key)` in setup, save the key in the operator env file and optionally set the Console workspace ID. Fresh setup still recommends Opus 5.5; v0.2.4 also offers Haiku 5.5 with adaptive/medium defaults. Wizard exposes output limits and disabled low/medium/high choices. Existing model IDs are preserved, and incompatible manual settings require explicit reset/model choice. See [the Anthropic guide](../providers/anthropic.md); live account testing remains an operator decision.
+For Anthropic API credits, select `Anthropic (API Key)` in setup, save the key in the operator env file and optionally set the Console workspace ID. Fresh setup recommends Opus 5.6; setup also offers Haiku 5.5 with adaptive/medium defaults. For Haiku 5.5, wizard exposes output limits and disabled low/medium/high choices. Existing model IDs are preserved, and incompatible manual settings require explicit reset/model choice. See [the Anthropic guide](../providers/anthropic.md); live account testing remains an operator decision.
 
 Packaged installation needs Bash, curl, OpenSSL, gzip and standard Unix utilities. It supports Linux glibc x64/arm64 and macOS Intel/Apple Silicon; see the [Linux](install-linux.md) and [macOS](install-macos.md) guides for minimum OS requirements.
 
@@ -233,7 +233,7 @@ Provider and channel guidance:
 - OpenAI stays the standard API-key route.
 - Codex stays the separate OpenAI account-login route.
 - Codex does not ask for a custom base URL in normal quickstart or wizard flows.
-- OpenAI and Codex fresh quickstart suggest GPT-6.1 Sol with `xhigh`; `Default` omits the reasoning parameter. Choices come from the exact route/model catalog. Older OpenAI Sol/Luna offer `none` through `max`; OpenAI GPT-6.1 Sol/Astra and Codex GPT-6 models exclude `none`. Saved IDs and effort, including omission, are retained. See [model compatibility](../providers/model-compatibility.md#gpt-6-settings-by-route).
+- OpenAI and Codex fresh quickstart suggest GPT-6.2 Sol with `xhigh`; `Default` omits the reasoning parameter. Choices come from the exact route/model catalog. Older OpenAI Sol/Luna offer `none` through `max`; OpenAI GPT-6.2 Sol/Astra, GPT-6.3 Astra and Codex GPT-6 models exclude `none`. Saved IDs and effort, including omission, are retained. See [model compatibility](../providers/model-compatibility.md#gpt-6-settings-by-route).
 - Leaving that quickstart choice on `Default` omits the effort parameter. It does not disable model-default reasoning, clear an independently saved execution mode, or disable opaque reasoning replay.
 - If you choose Codex, quickstart guides the account-link flow after the daemon is healthy, prints the authorization URL, pauses so you can copy or open it on this host or another device, accepts either the full callback URL or a pasted code, and requires that linked account before the first reply can use the default provider.
 - For Codex on a VPS or other remote host, quickstart now recommends the device-code flow first and keeps browser callback/manual paste as a fallback.
@@ -464,7 +464,7 @@ Fresh setup recommends Terra for OpenAI/Codex and Sonnet 5 for Anthropic, and pr
 
 Anthropic compatibility: the verified `claude-opus-4-5` alias retains manual `thinkingBudgetTokens` exactly like `claude-opus-4-5-20251101`. Quickstart preserves compatible saved thinking settings. If a selected model rejects them (for example, Sonnet 5 with an old manual budget), quickstart asks before resetting to provider defaults. The default answer is No, which returns to model selection so the operator can keep the previous model/settings. Saving remains subject to normal validation; wizard provides the full thinking editor.
 
-Fresh OpenAI/Codex onboarding recommends GPT-6.1 Sol with xhigh; Anthropic recommends Opus 5.5. Use wizard for Astra/Luna, Opus 5.5/Fable 5.1, API/Azure Standard/Pro execution, or a new Claude output budget. Existing selections remain saved until explicitly changed. Check [model compatibility](../providers/model-compatibility.md) before carrying old thinking settings to a new model.
+Fresh OpenAI and Codex setups suggest `gpt-6.2-sol` with `xhigh`. Try `gpt-6.3-astra` for demanding work or `gpt-6.1-terra` for speed. Existing model IDs and saved effort, including omission, are preserved. Fresh Anthropic setups suggest `claude-opus-5-6`. Alternatives include `claude-sonnet-5-6`, `claude-fable-5-2` and `claude-haiku-5-5`. The catalog also recognizes `claude-mythos-5-2` for approved accounts. Use wizard for Astra/Luna, Opus 5.6/Fable 5.2, API/Azure Standard/Pro execution, or a new Claude output budget. Existing selections remain saved until explicitly changed. Check [model compatibility](../providers/model-compatibility.md) before carrying old thinking settings to a new model.
 
 Anthropic onboarding asks for an optional Claude workspace ID (`wrkspc_...`). Enter it for a multi-workspace key; leave blank for a workspace-scoped key. Invalid IDs re-prompt. Existing Discord/Telegram bot tokens and WhatsApp pairing do not need replacement just because a model changes. See [provider/channel readiness](provider-channel-readiness.md).
 

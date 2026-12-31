@@ -158,7 +158,7 @@ Common fields for all providers:
 [[runtime.providers]]
 id = "openai-main"
 type = "openai"
-defaultModel = "gpt-6.1-sol"
+defaultModel = "gpt-6.2-sol"
 reasoningEffort = "xhigh"
 ```
 
@@ -174,7 +174,7 @@ Additional fields:
 [[runtime.providers]]
 id = "codex-main"
 type = "codex"
-defaultModel = "gpt-6.1-sol"
+defaultModel = "gpt-6.2-sol"
 reasoningEffort = "xhigh"
 ```
 
@@ -192,7 +192,7 @@ Source catalog update (October 16): `claude-haiku-5-5` supports adaptive/disable
 [[runtime.providers]]
 id = "anthropic-main"
 type = "anthropic"
-defaultModel = "claude-opus-5-5"
+defaultModel = "claude-opus-5-6"
 # thinkingMode = "adaptive"
 # thinkingEffort = "medium"
 ```
@@ -202,7 +202,7 @@ Additional fields:
 - `thinkingMode`: optional `adaptive`, `enabled` (manual), or `disabled`
 - `thinkingEffort`: optional `low`, `medium`, `high`, `xhigh`, or `max`, where supported
 - `thinkingBudgetTokens`: integer `1024..32000`, only for manual-thinking models
-- `maxOutputTokens`: optional integer `1..128000`, covering thinking plus visible output; model-specific limits also apply (Opus/Sonnet/Haiku 4.5: `64000`; Opus/Sonnet 4.6 and later: `128000`). Must exceed a configured manual budget. Default is `16384` for Opus 5.5/Sonnet 5.5/Haiku 5.5/Fable 5/5.1/Mythos 5/5.1/Preview; earlier models use `4096` or manual budget plus `1024`, whichever is larger.
+- `maxOutputTokens`: optional integer `1..128000`, covering thinking plus visible output; model-specific limits also apply (Opus/Sonnet/Haiku 4.5: `64000`; Opus/Sonnet 4.6 and later: `128000`). Must exceed a configured manual budget. Default is `16384` for Opus and Sonnet 5.5/5.6, Haiku 5.5, Fable and Mythos 5/5.1/5.2 and Mythos Preview; earlier models use `4096` or manual budget plus `1024`, whichever is larger.
 - `workspaceId`: optional Claude Console ID matching `wrkspc_` followed by letters or numbers; sent as `anthropic-workspace-id` for multi-workspace keys. Omit for workspace-scoped keys. This is an identifier, not a credential.
 - optional `oauth` object for advanced provider-managed OAuth configuration
 
@@ -217,7 +217,7 @@ authMode = "entra"
 resourceName = "your-resource-name"
 endpointFlavor = "openai-resource"
 # Optional but recommended when the deployment name hides the model family:
-# underlyingModel = "gpt-6.1-sol"
+# underlyingModel = "gpt-6.2-sol"
 # Optional for supported Responses-model families:
 # reasoningEffort = "xhigh"
 # Optional advanced override:
@@ -398,9 +398,9 @@ openassist doctor
 
 ## Modernization compatibility
 
-Reasoning options are filtered by the exact cataloged route/model. Older OpenAI API GPT-6 Sol/Luna accept `none` through `max`; OpenAI GPT-6.1 Sol/Astra exclude `none`. Codex GPT-6.1 Sol and GPT-6 Astra/older Sol/Luna exclude `none`. Azure GPT-6.1 Sol and GPT-6 Astra/older Sol/Luna include `none`, using a verified `underlyingModel`. See the [route-specific matrix](../providers/model-compatibility.md#gpt-6-settings-by-route), including compatibility caveats. `reasoningMode` belongs only to OpenAI API and Azure; Codex rejects it.
+Reasoning options are filtered by the exact cataloged route/model. GPT-6.3 Astra accepts standard mode only in OpenAssist. GPT-6.2 Sol and Astra accept standard or pro. All three support low, medium, high, xhigh and max. GPT-6.1 Terra adds none for OpenAI and Azure. Codex uses the five fixed efforts on all four models and has no mode setting. Older OpenAI API GPT-6 Sol/Luna accept `none` through `max`; OpenAI GPT-6.1 Sol/Astra exclude `none`. Codex GPT-6.1 Sol and GPT-6 Astra/older Sol/Luna exclude `none`. Azure GPT-6.1 Sol and GPT-6 Astra/older Sol/Luna include `none`, using a verified `underlyingModel`. See the [route-specific matrix](../providers/model-compatibility.md#gpt-6-settings-by-route), including compatibility caveats. `reasoningMode` belongs only to OpenAI API and Azure; Codex rejects it.
 
-Sonnet 5.5 supports adaptive thinking only in OpenAssist; disabled/manual settings are rejected. Sonnet 5 and Opus 5 support adaptive or disabled thinking and reject manual budgets; Opus 5 requires adaptive thinking at `xhigh`/`max`. Opus 5.5/Fable 5.1/Mythos 5.1 require adaptive thinking at every effort. Haiku 4.5 supports manual thinking and no effort. Budget-only settings on compatible older models retain their manual meaning. `Default` leaves the operator override unset; it does not turn off provider-default thinking or remove required replay/binding controls. Unknown models remain accepted without inferred optional capabilities; explicit unsupported Anthropic tuning and unverified `reasoningMode` are rejected.
+Opus 5.6 and Sonnet 5.6 default to medium effort. Fable 5.2 and Mythos 5.2 default to high. All four require adaptive thinking, accept low through max and reject manual budgets and disabled thinking. OpenAssist reserves 16,384 output tokens by default, configurable up to 128,000 including thinking. Sonnet 5.5 supports adaptive thinking only in OpenAssist; disabled/manual settings are rejected. Sonnet 5 and Opus 5 support adaptive or disabled thinking and reject manual budgets; Opus 5 requires adaptive thinking at `xhigh`/`max`. Opus 5.5/Fable 5.1/Mythos 5.1 require adaptive thinking at every effort. Haiku 4.5 supports manual thinking and no effort. Budget-only settings on compatible older models retain their manual meaning. `Default` leaves the operator override unset; it does not turn off provider-default thinking or remove required replay/binding controls. Unknown models remain accepted without inferred optional capabilities; explicit unsupported Anthropic tuning and unverified `reasoningMode` are rejected.
 
 Anthropic compatibility: the verified `claude-opus-4-5` alias retains manual `thinkingBudgetTokens` exactly like `claude-opus-4-5-20251101`. Quickstart preserves compatible saved thinking settings. If a selected model rejects them (for example, Sonnet 5 with an old manual budget), quickstart asks before resetting to provider defaults. The default answer is No, which returns to model selection so the operator can keep the previous model/settings. Saving remains subject to normal validation; wizard provides the full thinking editor.
 

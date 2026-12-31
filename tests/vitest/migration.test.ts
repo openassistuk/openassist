@@ -27,7 +27,7 @@ describe("OpenClaw migration", () => {
     } }));
     const result = migrateOpenClawConfig(root);
     expect(result.config.runtime.providers.map(provider => provider.defaultModel)).toEqual([
-      "gpt-6.1-sol", "claude-opus-5-5", "gpt-6-sol", "your-model-name"
+      "gpt-6.2-sol", "claude-opus-5-6", "gpt-6-sol", "your-model-name"
     ]);
     expect(result.warnings.some(warning => warning.includes("model ID served by its compatible backend"))).toBe(true);
     expect(result.config.runtime.providers[0]).not.toHaveProperty("reasoningEffort");

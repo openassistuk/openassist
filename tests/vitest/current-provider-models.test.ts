@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { resolveContextLimits } from "../../packages/config/src/context-limits.js";
 import { parseConfig } from "../../packages/config/src/schema.js";
 import { anthropicThinking, modelCapabilities, providerTuningErrors, providerTuningLabel, reasoningEfforts } from "../../packages/config/src/provider-models.js";
 import { mapResponsesApiResponse, mapResponsesInput, reasoningPayload, temperatureForModel } from "../../packages/providers-openai-shared/src/index.js";
@@ -106,7 +107,7 @@ describe("current GPT-6 routes", () => {
     expect(providerTuningErrors({ ...provider, defaultModel: "gpt-5.5-pro", reasoningEffort: "low" })).not.toEqual([]);
   });
 
-  it.each(["gpt-5.5", "gpt-5.4-nano", "gpt-5.4-pro", "gpt-5-pro", "o3-pro", "gpt-5.3-codex", "gpt-5.1-codex-max"])("maps Azure %s hints while retaining the deployment name", async underlyingModel => {
+  it.each(["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-5.5", "gpt-5.4-nano", "gpt-5.4-pro", "gpt-5-pro", "o3-pro", "gpt-5.3-codex", "gpt-5.1-codex-max"])("maps Azure %s hints while retaining the deployment name", async underlyingModel => {
     const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValue(json(openaiReply));
     const effort = reasoningEfforts(underlyingModel, "azure-foundry")[0];
     await new AzureFoundryProviderAdapter({ id: "test", defaultModel: "deployment", underlyingModel, resourceName: "test", endpointFlavor: "openai-resource", authMode: "api-key", reasoningEffort: effort }).chat({ ...request, model: "deployment" }, auth);
@@ -175,7 +176,7 @@ describe("current GPT-6 routes", () => {
     expect(await preserveReasoningMode(prompts, "azure-foundry", "", "pro")).toEqual({ model: "" });
     expect(confirm.mock.calls.every(call => call[1] === false)).toBe(true);
   });
-  it.each(["gpt-6.1-sol", "gpt-6-sol", "gpt-6-luna", "gpt-6-astra"])("maps %s through Responses with model-specific sampling and independent pro mode", async model => {
+  it.each(["gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6-sol", "gpt-6-luna", "gpt-6-astra"])("maps %s through Responses with model-specific sampling and independent pro mode", async model => {
     const fetch = vi.spyOn(globalThis, "fetch").mockImplementation(async () => json(openaiReply));
     const efforts = reasoningEfforts(model);
     for (const effort of efforts) {
@@ -188,7 +189,7 @@ describe("current GPT-6 routes", () => {
       expect(body.temperature).toBe(effort === "none" ? 0.5 : undefined);
       expect(body.tools[0].type).toBe("function");
     }
-    expect(efforts.includes("none")).toBe(!["gpt-6-astra", "gpt-6.1-sol"].includes(model));
+    expect(efforts.includes("none")).toBe(!["gpt-6-astra", "gpt-6.1-sol", "gpt-6.2-astra", "gpt-6.2-sol"].includes(model));
     expect(reasoningEfforts(model, "codex")).toEqual(["low", "medium", "high", "xhigh", "max"]);
     expect(modelCapabilities(model, "codex")?.reasoningModes).toBeUndefined();
   });
@@ -232,7 +233,7 @@ describe("current GPT-6 routes", () => {
     expect(temperatureForModel("gpt-6.1-sol", "none", 0.4, "openai")).toBeUndefined();
   });
 
-  it.each(["gpt-6.1-sol", "gpt-6-sol", "gpt-6-luna", "gpt-6-astra"])("preserves Codex streaming and tool contracts for %s", async model => {
+  it.each(["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6-sol", "gpt-6-luna", "gpt-6-astra"])("preserves Codex streaming and tool contracts for %s", async model => {
     const fetch = vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(`event: response.completed\ndata: ${JSON.stringify({ type: "response.completed", response: openaiReply })}\n\n`));
     const adapter = new CodexProviderAdapter({ id: "test", defaultModel: model, reasoningEffort: "max" });
     expect((await adapter.chat({ ...request, model }, auth)).output.content).toBe("hello");
@@ -242,6 +243,37 @@ describe("current GPT-6 routes", () => {
     expect(new Headers(options.headers).get("session_id")).toBe(request.sessionId);
     expect(body.instructions).toContain("runtime guidance");
     expect(body).not.toHaveProperty("temperature");
+  });
+
+  it("keeps Astra 6.3 on standard Responses and requires explicit repair of saved Pro mode", async () => {
+    const model = "gpt-6.3-astra";
+    const confirm = vi.fn().mockResolvedValue(true);
+    expect(await preserveReasoningMode({ confirm } as unknown as PromptAdapter, "openai", model, "pro")).toEqual({ model });
+    expect(confirm).toHaveBeenCalledWith(expect.stringContaining("Reset reasoning mode"), false);
+    const select = vi.fn().mockResolvedValueOnce("default");
+    await promptReasoningMode({ select } as unknown as PromptAdapter, "openai", model, "pro");
+    expect(select.mock.calls[0][1].map((option: { value: string }) => option.value)).toEqual(["default", "standard"]);
+    for (const route of ["openai", "azure-foundry"] as const) {
+      expect(() => reasoningPayload(model, "high", route, "pro")).toThrow("reasoning mode");
+      expect(reasoningEfforts(model, route)).toEqual(["low", "medium", "high", "xhigh", "max"]);
+    }
+    const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValue(json(openaiReply));
+    await new OpenAIProviderAdapter({ id: "test", defaultModel: model, reasoningEffort: "max" }).chat({ ...request, model }, auth);
+    const [url, options] = fetch.mock.calls[0];
+    expect(String(url)).toContain("/responses");
+    const body = JSON.parse(options?.body as string);
+    expect(body.reasoning).toEqual({ effort: "max" });
+    expect(body).not.toHaveProperty("temperature");
+  });
+
+  it.each(["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra"])("bounds %s by exact serving route", defaultModel => {
+    const base = { id: "test", defaultModel };
+    const expected = { contextWindowTokens: 1050000, maxInputTokens: 922000, reservedOutputTokens: 128000, checkedAt: "2026-12-31" };
+    expect(resolveContextLimits({ ...base, type: "openai" })).toMatchObject(expected);
+    expect(resolveContextLimits({ ...base, type: "azure-foundry", defaultModel: "deployment", underlyingModel: defaultModel, resourceName: "test", authMode: "api-key", endpointFlavor: "openai-resource" })).toMatchObject(expected);
+    expect(resolveContextLimits({ ...base, type: "codex" }).source).toBe("fallback");
+    expect(modelCapabilities(defaultModel + "-custom")).toBeUndefined();
+    expect(reasoningEfforts(defaultModel, "codex")).not.toContain("none");
   });
 
   it("offers pro with cost guidance only on verified API routes", async () => {
@@ -279,7 +311,7 @@ describe("current Claude thinking", () => {
     expect(parseConfig(withProvider("wrkspc_test123")).runtime.providers[0]).toMatchObject({ workspaceId: "wrkspc_test123" });
     expect(() => parseConfig(withProvider("bad\r\nheader"))).toThrow();
   });
-  it.each(["claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-1", "claude-mythos-5-1"])("validates all efforts and supported adaptive thinking for %s", async model => {
+  it.each(["claude-opus-5-6", "claude-sonnet-5-6", "claude-fable-5-2", "claude-mythos-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-1", "claude-mythos-5-1"])("validates all efforts and supported adaptive thinking for %s", async model => {
     const provider = { id: "test", type: "anthropic" as const, defaultModel: model };
     for (const thinkingEffort of ["low", "medium", "high", "xhigh", "max"] as const) {
       expect(anthropicThinking({ ...provider, thinkingEffort })).toEqual({ output_config: { effort: thinkingEffort } });
@@ -287,13 +319,14 @@ describe("current Claude thinking", () => {
     for (const settings of [{ thinkingMode: "disabled" as const }, { thinkingBudgetTokens: 2048 }, { thinkingMode: "enabled" as const, thinkingBudgetTokens: 2048 }]) {
       expect(providerTuningErrors({ ...provider, ...settings })).not.toEqual([]);
     }
-    expect(providerTuningLabel(provider)).toContain(model === "claude-opus-5-5" ? "medium (provider default)" : "high (provider default)");
+    expect(resolveContextLimits(provider)).toMatchObject({ contextWindowTokens: 1000000, reservedOutputTokens: 128000 });
+    expect(providerTuningLabel(provider)).toContain(["claude-opus-5-5", "claude-opus-5-6", "claude-sonnet-5-6"].includes(model) ? "medium (provider default)" : "high (provider default)");
     const select = vi.fn().mockResolvedValueOnce("adaptive").mockResolvedValueOnce("max");
     expect(await promptAnthropicThinking({ select } as unknown as PromptAdapter, model)).toEqual({ thinkingMode: "adaptive", thinkingEffort: "max" });
     expect(select.mock.calls[0][1].map((choice: { value: string }) => choice.value)).toEqual(["default", "adaptive"]);
   });
 
-  it.each(["claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-1", "claude-mythos-5-1"])("replays empty signed thinking and tool results after adapter restart and context changes for %s", async model => {
+  it.each(["claude-opus-5-6", "claude-sonnet-5-6", "claude-fable-5-2", "claude-mythos-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-1", "claude-mythos-5-1"])("replays empty signed thinking and tool results after adapter restart and context changes for %s", async model => {
     const blocks: Array<Record<string, unknown>> = [{ type: "thinking", thinking: "", signature: "opaque-signature" }, { type: "tool_use", id: "tool-1", name: "", input: {} }];
     const fetch = vi.spyOn(globalThis, "fetch").mockImplementation(async (_url, options) => {
       blocks[1].name = JSON.parse(options?.body as string).tools[0].name;

@@ -48,7 +48,7 @@ Examples:
 [[runtime.providers]]
 id = "openai-main"
 type = "openai"
-defaultModel = "gpt-6.1-sol"
+defaultModel = "gpt-6.2-sol"
 reasoningEffort = "xhigh"
 ```
 
@@ -112,7 +112,7 @@ promptOnFirstContact = false
 [[runtime.providers]]
 id = "openai-main"
 type = "openai"
-defaultModel = "gpt-6.1-sol"
+defaultModel = "gpt-6.2-sol"
 reasoningEffort = "xhigh"
 
 [[runtime.channels]]
@@ -206,7 +206,7 @@ Use manual TOML edits when:
 
 ## Modernization compatibility
 
-Fresh OpenAI/Codex setup recommends GPT-6.1 Sol with xhigh and Anthropic recommends Opus 5.5. Existing TOML model IDs are preserved. Use wizard for an explicit model change; retired cataloged IDs block readiness, while announced deprecations warn with retirement dates. Optional Anthropic `thinkingMode` and `thinkingEffort` complement legacy manual budgets; unsupported combinations fail validation.
+Fresh OpenAI/Codex setup recommends GPT-6.2 Sol with xhigh and Anthropic recommends Opus 5.6. Existing TOML model IDs are preserved. Use wizard for an explicit model change; retired cataloged IDs block readiness, while announced deprecations warn with retirement dates. Optional Anthropic `thinkingMode` and `thinkingEffort` complement legacy manual budgets; unsupported combinations fail validation.
 
 Anthropic compatibility: the verified `claude-opus-4-5` alias retains manual `thinkingBudgetTokens` exactly like `claude-opus-4-5-20251101`. Quickstart preserves compatible saved thinking settings. If a selected model rejects them (for example, Sonnet 5 with an old manual budget), quickstart asks before resetting to provider defaults. The default answer is No, which returns to model selection so the operator can keep the previous model/settings. Saving remains subject to normal validation; wizard provides the full thinking editor.
 

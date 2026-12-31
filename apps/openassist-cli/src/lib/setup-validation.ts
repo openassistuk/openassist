@@ -1,4 +1,4 @@
-import { modelCapabilities, modelLifecycle, reasoningEfforts } from "@openassist/config";
+import { DEFAULT_OPENAI_MODEL, modelCapabilities, modelLifecycle, reasoningEfforts } from "@openassist/config";
 import fs from "node:fs";
 import net from "node:net";
 import path from "node:path";
@@ -265,7 +265,7 @@ function validateProviderReasoningRequirements(
         warnings,
         "provider.openai_reasoning_model_unsupported",
         `Provider '${provider.id}' sets OpenAI reasoning effort '${provider.reasoningEffort}', but model '${provider.defaultModel}' is not on the built-in reasoning-effort allow-list.`,
-        "Use a GPT-5, codex, or o-series model for reasoning effort, or leave the setting unset so OpenAssist can rely on provider defaults."
+        "Use a cataloged GPT-6, GPT-5, Codex, or o-series model for reasoning effort, or leave the setting unset so OpenAssist can rely on provider defaults."
       );
       continue;
     }
@@ -293,7 +293,7 @@ function validateProviderReasoningRequirements(
         warnings,
         "provider.codex_reasoning_model_unsupported",
         `Provider '${provider.id}' sets Codex reasoning effort '${provider.reasoningEffort}', but model '${provider.defaultModel}' is not on the built-in reasoning-effort allow-list.`,
-        "Use a cataloged current Codex model such as gpt-6.1-sol for Codex reasoning effort, or leave the setting unset so OpenAssist can rely on provider defaults."
+        `Use a cataloged current Codex model such as ${DEFAULT_OPENAI_MODEL} for Codex reasoning effort, or leave the setting unset so OpenAssist can rely on provider defaults.`
       );
     }
 
@@ -302,7 +302,7 @@ function validateProviderReasoningRequirements(
         warnings,
         "provider.codex_model_unsupported",
         `Provider '${provider.id}' uses the Codex account-login route, but model '${provider.defaultModel}' is not on the built-in Codex route allow-list.`,
-        "Use a cataloged current Codex model such as gpt-6.1-sol on the codex route."
+        `Use a cataloged current Codex model such as ${DEFAULT_OPENAI_MODEL} on the codex route.`
       );
     }
 
@@ -316,7 +316,7 @@ function validateProviderReasoningRequirements(
         warnings,
         "provider.azure_foundry_reasoning_model_unsupported",
         `Provider '${provider.id}' sets Azure Foundry reasoning effort '${provider.reasoningEffort}', but model '${reasoningModel}' is not on the built-in reasoning-effort allow-list.`,
-        "Use a GPT-5 or o-series underlying model for Azure reasoning effort, or leave the setting unset so Azure can use its deployment defaults."
+        "Use a cataloged GPT-6, GPT-5 or o-series underlying model for Azure reasoning effort, or leave the setting unset so Azure can use its deployment defaults."
       );
     }
 

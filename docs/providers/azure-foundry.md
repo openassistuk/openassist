@@ -78,7 +78,7 @@ defaultModel = "gpt-5-deployment"
 authMode = "api-key"
 resourceName = "your-resource-name"
 endpointFlavor = "openai-resource"
-underlyingModel = "gpt-6.1-sol"
+underlyingModel = "gpt-6.2-sol"
 # reasoningEffort = "xhigh"
 ```
 
@@ -98,7 +98,7 @@ defaultModel = "gpt-5-deployment"
 authMode = "entra"
 resourceName = "your-resource-name"
 endpointFlavor = "foundry-resource"
-underlyingModel = "gpt-6.1-sol"
+underlyingModel = "gpt-6.2-sol"
 # reasoningEffort = "xhigh"
 ```
 
@@ -189,7 +189,7 @@ GPT-6.1 Sol and GPT-6 Astra/older Sol/Luna hints are cataloged for this Response
 
 The source lockfile now uses Azure Identity 4.13.3 and OpenAI SDK 7.31.0; the September 27 verification above is historical. Entra scope stays `https://ai.azure.com/.default`. Responses replay is bounded and scoped to this provider, deployment and underlying-model hint, preserving opaque reasoning alongside tool results. See [authentication/harness readiness](../operations/provider-channel-readiness.md).
 
-GPT-6.1 Sol is cataloged for Azure through `underlyingModel = "gpt-6.1-sol"`. New setup suggests xhigh only when that exact hint is supplied; deployment names stay operator-defined and saved effort (including omission) stays intact. Microsoft's feature table permits none on this Azure model, while OpenAI's API model excludes it. Azure still requires an available deployment in the operator's region and quota. See [route-specific compatibility and sources](model-compatibility.md).
+Enter a verified underlying model ID such as `gpt-6.2-sol` to enable hints. Only that exact hint recommends xhigh on new setups. The request still uses your deployment name. GPT-6.3 Astra accepts standard mode only in OpenAssist. GPT-6.2 Sol and Astra accept standard or pro. All three support low, medium, high, xhigh and max. GPT-6.1 Terra adds none for OpenAI and Azure. Codex uses the five fixed efforts on all four models and has no mode setting. See [model compatibility](model-compatibility.md).
 
 ## Related Docs
 

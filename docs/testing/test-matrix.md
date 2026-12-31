@@ -426,6 +426,8 @@ The model-catalog suite covers saved Opus 4.5 alias validation and manual reques
 
 `lifecycle-release.test.ts` preserves known Windows/Unix instance fingerprint values, equivalent path normalization, distinct-path separation and independence from config/env-file contents or existence. The Node/Vitest quickstart OAuth suites allocate unique fixture directories with fixed non-secret prefixes and retain all device-code/callback/retry/readiness cases. CodeQL #42 remediation is checked with a full branch analysis because PR diff analysis can omit unchanged baseline findings.
 
+The 0.2.9 model checks in `tests/vitest/current-provider-models.test.ts` and `tests/vitest/provider-model-catalog.test.ts` cover fresh setup, legacy pins, retirement dates, route-specific limits, fixed efforts, Astra mode restrictions and Claude replay after a restart. They use offline transports.
+
 The [0.2.9 candidate](../releases/v0.2.9.md) checks resolved security floors, drive and nested symlink rejection before extraction, and synchronous and asynchronous coverage selection with literal bracketed directories. Keep the existing Windows worker limit and coverage thresholds.
 
 The 0.2.8 tar 8 migration adds bounded malformed-PAX size and multiline-path fixtures to the lifecycle release suite. Invalid metadata and unsafe link graphs must fail before output creation; ordinary files and native package symlinks/hardlinks remain valid controls. Dependency-floor checks cover tar 8.1.7, ws 8.23.2, protobufjs 7.6.6, cross-spawn 7.1.2 and the CommonJS coverage graph's glob 14.0.9/minimatch 11.0.12. Runtime guards reject pre-24.24.0 source runtimes; source/CI/bootstrap/native packaging pins move together without changing coverage thresholds or adding retries.

@@ -51,7 +51,7 @@ Built-in public provider-route expectations:
 - `azure-foundry`: Azure resource-style `/openai/v1/` route with API-key or Entra host auth
 - `openai-compatible`: API-compatible route
 
-`codex` is intentionally a separate route so account-login auth does not collide with OpenAI API-key auth on the same provider ID. In this release it is Codex-only: fresh setup recommends `gpt-6.1-sol` with xhigh; saved retired models require explicit operator replacement.
+`codex` is intentionally a separate route so account-login auth does not collide with OpenAI API-key auth on the same provider ID. In this release it is Codex-only: fresh setup recommends `gpt-6.2-sol` with xhigh; saved retired models require explicit operator replacement.
 
 Provider OAuth config requirements:
 
@@ -159,8 +159,8 @@ OpenAI adapter endpoint behavior:
 - Chat-completions remains supported for chat-capable OpenAI models.
 - Cataloged Responses models, including GPT-6 and supported GPT-5/Codex entries, are routed through the OpenAI Responses API; custom names do not imply capabilities.
 - If chat-completions returns a model/endpoint mismatch (for example "not a chat model"), adapter falls back to Responses API automatically.
-- Fresh OpenAI defaults use GPT-6.1 Sol and xhigh; Default still omits effort. GPT-6.1 Sol tool calls require Responses, with no temperature and no none effort on OpenAI/Codex. Azure verifies optional controls using the underlying-model hint, retaining deployment names and its separate documented none option.
-- Sonnet 5.5 uses the existing adaptive thinking, bounded stream folding and prefix-binding replay path. Opus 5.5 remains the recommended Anthropic model; unsupported manual/disabled settings fail locally.
+- Fresh OpenAI and Codex setups suggest `gpt-6.2-sol` with `xhigh`. Try `gpt-6.3-astra` for demanding work or `gpt-6.1-terra` for speed. Existing model IDs and saved effort, including omission, are preserved. GPT-6.3 Astra accepts standard mode only in OpenAssist. GPT-6.2 Sol and Astra accept standard or pro. All three support low, medium, high, xhigh and max. GPT-6.1 Terra adds none for OpenAI and Azure. Codex uses the five fixed efforts on all four models and has no mode setting.
+- Sonnet 5.5 uses the existing adaptive thinking, bounded stream folding and prefix-binding replay path. Opus 5.6 is recommended and uses the same replay path as Sonnet 5.6 and Fable/Mythos 5.2; unsupported manual/disabled settings fail locally.
 - `reasoningEffort` is only attached on the supported Responses API path. It is never sent on chat-completions requests.
 
 Azure Foundry adapter endpoint behavior:

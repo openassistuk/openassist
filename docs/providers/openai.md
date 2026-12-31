@@ -2,7 +2,7 @@
 
 `0.2.5` context controls include manual `/compact` and `[runtime.context].autoCompact` (default true). Manual compaction uses this configured route/model for one bounded, tool-free older-history summary, preserving existing output/thinking settings and admission limits. Off disables automatic summaries/overflow repair/background maintenance; manual compaction remains available. See the [controls](../configuration/config-reference.md#runtimecontext).
 
-`0.2.5` context admission uses exact OpenAI API catalog limits on the canonical endpoint: current GPT-6.1 Sol, GPT-6 Astra/Sol/Luna and GPT-5.6 Sol/Terra/Luna have 1,050,000-token windows. OpenAI Responses uses native counting near budget pressure; cached input is already part of input usage. Custom endpoints use a labeled fallback or verified override. Output capacity is reserved independently of input cost caps. See the [context engine](../architecture/context-engine.md).
+`0.2.5` context admission uses exact OpenAI API catalog limits on the canonical endpoint: GPT-6.3 Astra, GPT-6.2 Sol/Astra, GPT-6.1 Terra/Sol, GPT-6 Astra/Sol/Luna and GPT-5.6 Sol/Terra/Luna have 1,050,000-token windows. OpenAI Responses uses native counting near budget pressure; cached input is already part of input usage. Custom endpoints use a labeled fallback or verified override. Output capacity is reserved independently of input cost caps. See the [context engine](../architecture/context-engine.md).
 
 Use the OpenAI route when you want the standard OpenAI API-key path in OpenAssist.
 
@@ -55,7 +55,7 @@ Quickstart will:
 
 - create an `openai` provider entry in `openassist.toml`
 - store the API key in the env file, not in the TOML
-- offer `Default` plus the reasoning efforts supported by the selected model: older GPT-6 Sol/Luna accept `none`, `low`, `medium`, `high`, `xhigh`, `max`; GPT-6.1 Sol and Astra exclude `none`; fresh GPT-6.1 Sol setup suggests `xhigh`
+- offer `Default` to omit effort, or a verified effort for the selected model. New GPT-6.2 Sol configurations suggest `xhigh`.
 
 Leaving quickstart on `Default` keeps `reasoningEffort` unset and omits the effort parameter. It does not disable reasoning or clear an independently configured execution mode; cataloged reasoning models still request opaque replay content.
 
@@ -67,7 +67,7 @@ Provider entry:
 [[runtime.providers]]
 id = "openai-main"
 type = "openai"
-defaultModel = "gpt-6.1-sol"
+defaultModel = "gpt-6.2-sol"
 # Optional for supported Responses-model families:
 reasoningEffort = "xhigh"
 ```
@@ -149,11 +149,11 @@ If you need a richer troubleshooting path, start with:
 
 ## Modernization compatibility
 
-Fresh setup recommends `gpt-6.1-sol` with `xhigh` effort; Astra (`gpt-6-astra`), Luna (`gpt-6-luna`) and older Sol (`gpt-6-sol`) are alternatives. GPT-6.1 Sol supports low, medium, high, xhigh and max; it excludes none, omits temperature and uses Responses for tools. Xhigh is an OpenAssist recommendation and can increase reasoning-token cost and latency; Default keeps the upstream medium effort. Saved API-key model IDs remain unchanged. Capability checks use exact catalog entries, not family-name matching.
+Fresh OpenAI and Codex setups suggest `gpt-6.2-sol` with `xhigh`. Try `gpt-6.3-astra` for demanding work or `gpt-6.1-terra` for speed. Existing model IDs and saved effort, including omission, are preserved. Xhigh can increase token cost and latency. Default omits effort.
 
 OpenAI and Anthropic OAuth token-exchange failures expose only a sanitized HTTP status or validation error. Upstream response bodies and status text are never included in these errors; malformed token fields are rejected before credentials are stored. Existing callback, PKCE, refresh-token and expiry metadata remain supported.
 
-GPT-6 uses Responses for tool calls. Optional `reasoningMode = "standard"` or `"pro"` is independent of effort; leaving it unset omits mode. Pro increases model work, latency and potential cost. Older Sol/Luna accept none through max; GPT-6.1 Sol and Astra exclude none. Temperature is always omitted for GPT-6.1 Sol/Astra and sent for older Sol/Luna only with explicit none. See [the verified matrix](model-compatibility.md).
+GPT-6 uses Responses for tools. GPT-6.3 Astra accepts standard mode only in OpenAssist. GPT-6.2 Sol and Astra accept standard or pro. All three support low, medium, high, xhigh and max. GPT-6.1 Terra adds none for OpenAI and Azure. Codex uses the five fixed efforts on all four models and has no mode setting. Temperature is sent only with explicit none on Terra, older Sol or Luna. Pro mode increases potential latency and cost. See [the verified matrix](model-compatibility.md).
 
 Responses output items with opaque reasoning or message phase are now retained in bounded, provider/model-scoped durable metadata. Tool-call audit rows are deduplicated on replay. API-key authentication is unchanged; see [harness/auth readiness](../operations/provider-channel-readiness.md).
 
@@ -170,6 +170,6 @@ For Claude API-credit setup, choose the native [Anthropic provider](anthropic.md
 
 Installation note: packaged releases include the runtime and adapter dependencies; existing provider/channel configuration stays in operator state across updates. For isolated developer testing, use dedicated test credentials and enable channels explicitly. See [developer testing](../operations/developer-testing.md) and [upgrade/recovery](../operations/upgrade-and-rollback.md).
 
-The full October 1 catalog includes GPT-6/6.1, GPT-5.6 (including the verified `gpt-5.6` Sol alias), GPT-5.5/Pro, GPT-5.4 Nano/Pro, the other standalone Pro/o-series families, `chat-latest` and exact API snapshot pins. Original GPT-5/Mini/Nano offers `minimal`; later models do not. Standalone Pro IDs use Responses and their own effort ranges. Restricted Daybreak IDs use verified Responses/tool transport without inferred tuning. Setup readiness/status warn before announced retirements; retired API IDs reject requests before transport. Saved IDs remain readable. See the [full inventory and dated lifecycle matrix](model-compatibility.md#full-conversational-catalog).
+The conversational catalog includes GPT-6 through GPT-6.3, GPT-5.6 (including the verified `gpt-5.6` Sol alias), GPT-5.5/Pro, GPT-5.4 Nano/Pro, the other standalone Pro/o-series families, `chat-latest` and exact API snapshot pins. Original GPT-5/Mini/Nano offers `minimal`; later models do not. Standalone Pro IDs use Responses and their own effort ranges. Restricted Daybreak IDs use verified Responses/tool transport without inferred tuning. Setup readiness/status warn before announced retirements; retired API IDs reject requests before transport. Saved IDs remain readable. See the [full inventory and dated lifecycle matrix](model-compatibility.md#full-conversational-catalog).
 
 Restricted Daybreak models declare reasoning replay independently of effort controls: Responses requests ask for encrypted reasoning content and retain it through the existing bounded, session/model-scoped replay path without exposing raw reasoning.

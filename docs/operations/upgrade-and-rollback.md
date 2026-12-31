@@ -78,7 +78,7 @@ Release 0.2.7 raises the minimum to Node 24.22.3 for upstream security fixes. Ex
 
 Release 0.2.8 raises the source/private-runtime floor to Node 24.24.0 for the December security release. Source hosts on 24.22.x or 24.23.x must update both shell and service runtimes first. Signed 0.2.8 packages carry their private runtime. Older signed packages, including v0.2.7, retain their shipped runtime/assets and require an explicit update.
 
-Source installs require Node >=24.24.0 <25 and pnpm 12.29.0. Update shell and service runtimes before using the new source CLI. Back up the service definition, checkout, config, credentials and database. Entrypoint guards reject unsupported Node before provider/storage imports. Packaged releases carry the tested runtime and retain it for rollback.
+Source installs require Node >=24.24.0 <25 and pnpm 12.31.0. Update shell and service runtimes before using the new source CLI. Back up the service definition, checkout, config, credentials and database. Entrypoint guards reject unsupported Node before provider/storage imports. Packaged releases carry the tested runtime and retain it for rollback.
 
 After migration check `openassist service health`, `openassist doctor`, existing conversations and channel sessions. Local tests are distinct from live Linux/macOS certification. See [developer testing](developer-testing.md), [uninstall](uninstall.md), and [common troubleshooting](common-troubleshooting.md).
 

@@ -244,7 +244,7 @@ Setup readiness rejects malformed bind addresses before network probing; see [in
 
 Current source builds require Node.js `>=24.24.0 <25`; packaged releases carry their own runtime. Existing source hosts on older Node versions must update both shell and service runtimes before using the new source release. Follow the [backup, service verification and rollback procedure](operations/upgrade-and-rollback.md#node-24-runtime-migration); saved configuration, model IDs, credentials and conversations are preserved.
 
-pnpm 12.29.0 ships a native executable. Bootstrap and CI install it through npm with `--allow-scripts=pnpm`; Corepack is no longer used. Workspace build permissions remain explicitly listed in `pnpm-workspace.yaml` under `allowBuilds`. Dependency audits invoke the package-manager executable directly on Linux, macOS and Windows and retain both complete JSON reports under `coverage/audit`.
+pnpm 12.31.0 ships a native executable. Bootstrap and CI install it through npm with `--allow-scripts=pnpm`; Corepack is no longer used. Workspace build permissions remain explicitly listed in `pnpm-workspace.yaml` under `allowBuilds`. Dependency audits invoke the package-manager executable directly on Linux, macOS and Windows and retain both complete JSON reports under `coverage/audit`.
 
 Current provider choices, route-specific reasoning modes, Claude output budgets and verified source dates are documented in [model compatibility](providers/model-compatibility.md). The [current-model ExecPlan](execplans/current-provider-models-2026-09.md) records the implementation and verification evidence.
 
@@ -253,6 +253,7 @@ Provider/authentication/channel maintenance: [current dependency and harness rea
 ## Managed release lifecycle
 
 - [Release maintenance](operations/release-maintenance.md): signed packaging, private runtime, publication prerequisites and four-platform verification.
+- [v0.2.9 maintenance notes](releases/v0.2.9.md) and [verification plan](execplans/maintenance-0.2.9-2026-12-31.md) cover the source candidate and its publication gates.
 - [v0.2.8 maintenance notes](releases/v0.2.8.md): current signed tar/runtime/dependency security maintenance, explicit updates and verified four-target public installation.
 - [v0.2.7 maintenance notes](releases/v0.2.7.md): earlier signed Node security/SDK/tooling maintenance release, explicit update/rollback guidance and four-target public verification.
 - [v0.2.6 maintenance notes](releases/v0.2.6.md): earlier signed dependency/decoder/CI maintenance release, retained context/auth/lifecycle contracts, explicit update/rollback guidance and four-target public verification.

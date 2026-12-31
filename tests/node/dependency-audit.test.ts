@@ -13,8 +13,8 @@ test("patched coverage glob dependencies preserve source selection and exclusion
   const TestExclude = coverageRequire("test-exclude");
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "openassist-coverage-glob-"));
   try {
-    const included = ["apps/cli/src/main.ts", "apps/cli/src/.hidden.ts"];
-    for (const file of [...included, "apps/cli/dist/main.ts", "tests/example.ts", "apps/cli/node_modules/dep/index.ts", "apps/cli/src/readme.md"]) {
+    const included = ["apps/cli/src/main.ts", "apps/cli/src/.hidden.ts", "apps/cli/src/[public]/index.ts"];
+    for (const file of [...included, "apps/cli/dist/main.ts", "apps/cli/dist/[generated]/index.ts", "tests/example.ts", "apps/cli/node_modules/dep/index.ts", "apps/cli/src/readme.md"]) {
       const target = path.join(root, file);
       fs.mkdirSync(path.dirname(target), { recursive: true });
       fs.writeFileSync(target, "fixture");

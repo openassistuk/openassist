@@ -24,7 +24,7 @@ Explicit source bootstrap can install missing development prerequisites automati
 
 - Git
 - Node `>=24.24.0 <25`
-- pnpm `12.29.0` (the repository-pinned version)
+- pnpm `12.31.0` (the repository-pinned version)
 
 Common Linux notes:
 

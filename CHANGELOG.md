@@ -6,6 +6,11 @@ The format follows Keep a Changelog conventions. Release preparation and actual 
 
 ## [Unreleased]
 
+## [0.2.9] - In preparation
+
+- Update tar to 8.2.3 for archive symlink and Windows path handling. Keep signature verification and validate the full link graph before extraction. Update Axios to 1.23.0 for WhatsApp request handling, ws to 8.23.4 for frame and decompression limits, and semver to 7.8.6 for range parsing. Older signed packages require an explicit update after publication.
+- Update Vite to 8.4.6 for development server security and coverage tooling to glob 15.0.20, minimatch 11.0.31 and @isaacs/nonrecursive-glob-match 1.1.14 for filtering and resource limits. Retain the coverage scope, thresholds and all dependency audit checks.
+- Refresh Inquirer prompts to 10.0.3, cron-parser to 5.12.1, Discord.js to 14.29.0, grammY to 1.48.1, OpenAI to 7.82.1 and Anthropic to 1.25.0. Preserve setup defaults, masked credentials, configured models, explicit Anthropic API version and tool permissions. Align source bootstrap and CI on pnpm 12.31.0 with TypeScript 7.1.2 and tsx 4.23.18.
 - Run Windows Vitest files one at a time to bound competing real SQLite migrations/WAL writes during ordinary and coverage runs. Keep all persistence/restart fixtures, assertions, deadlines, audit gates and coverage scope/thresholds. This source CI follow-up follows signed v0.2.8 publication; its immutable packages and other platforms' file parallelism are unchanged.
 
 ## [0.2.8] - 2026-12-14

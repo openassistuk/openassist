@@ -9,7 +9,7 @@ import { AnthropicProviderAdapter } from "../../packages/providers-anthropic/src
 import { CodexProviderAdapter } from "../../packages/providers-codex/src/index.js";
 import { createDefaultConfigObject } from "../../apps/openassist-cli/src/lib/config-edit.js";
 import { providerTuningLabel } from "../../apps/openassist-cli/src/lib/provider-display.js";
-import { promptAnthropicThinking, promptReasoningEffort, type PromptAdapter } from "../../apps/openassist-cli/src/lib/setup-wizard.js";
+import { describeModelChoices, promptAnthropicThinking, promptReasoningEffort, type PromptAdapter } from "../../apps/openassist-cli/src/lib/setup-wizard.js";
 import { validateSetupReadiness } from "../../apps/openassist-cli/src/lib/setup-validation.js";
 import type { AnthropicProviderRuntimeConfig, ChatRequest } from "../../packages/core-types/src/provider.js";
 
@@ -20,8 +20,8 @@ afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers(); });
 
 describe("shared model capabilities", () => {
   it("covers current conversational families and exact pins without guessing routes or optional controls", () => {
-    const currentOpenAI = ["gpt-6-astra", "gpt-6.1-sol", "gpt-6-sol", "gpt-6-luna", "gpt-5.6", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-5.5", "gpt-5.5-pro", "gpt-5.4", "gpt-5.4-pro", "gpt-5.4-mini", "gpt-5.4-nano", "gpt-5.3-codex", "gpt-5.2", "gpt-5.2-pro", "gpt-5.1", "gpt-5", "gpt-5-mini", "gpt-5-nano", "gpt-5-pro", "o3", "o3-pro", "gpt-4.1", "gpt-4.1-mini", "gpt-4o", "gpt-4o-mini", "chat-latest"];
-    const currentClaude = ["claude-fable-5-1", "claude-mythos-5-1", "claude-fable-5", "claude-mythos-5", "claude-opus-5-5", "claude-opus-5", "claude-opus-4-8", "claude-opus-4-7", "claude-opus-4-6", "claude-opus-4-5-20251101", "claude-sonnet-5-5", "claude-sonnet-5", "claude-sonnet-4-6", "claude-haiku-5-5", "claude-haiku-4-5-20251001"];
+    const currentOpenAI = ["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-astra", "gpt-6.1-sol", "gpt-6-sol", "gpt-6-luna", "gpt-5.6", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-5.5", "gpt-5.5-pro", "gpt-5.4", "gpt-5.4-pro", "gpt-5.4-mini", "gpt-5.4-nano", "gpt-5.3-codex", "gpt-5.2", "gpt-5.2-pro", "gpt-5.1", "gpt-5", "gpt-5-mini", "gpt-5-nano", "gpt-5-pro", "o3", "o3-pro", "gpt-4.1", "gpt-4.1-mini", "gpt-4o", "gpt-4o-mini", "chat-latest"];
+    const currentClaude = ["claude-opus-5-6", "claude-sonnet-5-6", "claude-fable-5-2", "claude-mythos-5-2", "claude-fable-5-1", "claude-mythos-5-1", "claude-fable-5", "claude-mythos-5", "claude-opus-5-5", "claude-opus-5", "claude-opus-4-8", "claude-opus-4-7", "claude-opus-4-6", "claude-opus-4-5-20251101", "claude-sonnet-5-5", "claude-sonnet-5", "claude-sonnet-4-6", "claude-haiku-5-5", "claude-haiku-4-5-20251001"];
     for (const id of currentOpenAI) expect(modelCapabilities(id, "openai"), id).toBeDefined();
     for (const id of currentClaude) expect(modelCapabilities(id, "anthropic"), id).toBeDefined();
     expect(reasoningEfforts("gpt-5.6")).toEqual(reasoningEfforts("gpt-5.6-sol"));
@@ -54,8 +54,8 @@ describe("shared model capabilities", () => {
     expect(modelLifecycle("o1-2024-12-17", "openai", before)?.status).toBe("deprecated");
     expect(modelLifecycle("o1", "openai", new Date("2026-10-23T00:00:00Z"))?.status).toBe("retired");
     expect(modelLifecycle("gpt-4o-2024-05-13", "openai", before)?.status).toBe("deprecated");
-    expect(modelLifecycle("gpt-4o", "openai", after)).toBeUndefined();
-    expect(modelLifecycle("gpt-4o-2024-11-20", "openai", after)).toBeUndefined();
+    expect(modelLifecycle("gpt-4o", "openai", after)).toMatchObject({ status: "deprecated", retirementDate: "2027-01-14" });
+    expect(modelLifecycle("gpt-4o-2024-11-20", "openai", after)).toEqual(modelLifecycle("gpt-4o", "openai", after));
     expect(modelLifecycle("claude-sonnet-4-5", "anthropic", before)).toEqual(modelLifecycle("claude-sonnet-4-5-20250929", "anthropic", before));
     expect(modelLifecycle("claude-sonnet-4-5", "anthropic", new Date("2026-11-30T00:00:00Z"))?.status).toBe("retired");
     expect(modelLifecycle("claude-mythos-preview", "anthropic", after)).toMatchObject({ status: "deprecated", retirementDate: undefined });
@@ -64,6 +64,20 @@ describe("shared model capabilities", () => {
     expect(providerTuningLabel({ ...anthropic, defaultModel: "claude-sonnet-4-5" })).toContain("retires 2026-11-30");
     expect(providerTuningLabel({ ...anthropic, defaultModel: "claude-sonnet-4-20250514" })).toContain("Unavailable model: retired");
     expect(modelLifecycle("__proto__", "openai", after)).toBeUndefined();
+  });
+
+  it("keeps the new retirement dates specific to each route and snapshot", () => {
+    const january = new Date("2027-01-14T00:00:00Z");
+    expect(modelLifecycle("gpt-4o-2024-05-13", "openai", january)?.retirementDate).toBe("2026-10-23");
+    expect(modelLifecycle("gpt-4o-2024-11-20", "openai", january)?.status).toBe("retired");
+    expect(modelLifecycle("gpt-4o", "azure-foundry", january)).toBeUndefined();
+    expect(modelLifecycle("gpt-5.1-2025-11-13", "openai", january)?.retirementDate).toBe("2027-04-01");
+    expect(modelLifecycle("gpt-5.6-terra", "codex", january)).toMatchObject({ status: "deprecated", replacementModel: "gpt-6.1-terra" });
+    expect(modelLifecycle("gpt-5.6-terra", "openai", january)).toBeUndefined();
+    for (const id of ["claude-opus-4-5", "claude-opus-4-5-20251101"]) {
+      expect(modelLifecycle(id, "anthropic", january)?.status).toBe("deprecated");
+      expect(modelLifecycle(id, "anthropic", new Date("2027-01-22T00:00:00Z"))?.status).toBe("retired");
+    }
   });
 
   it("preserves manual Claude budgets and model-specific effort limits across all compatible generations", () => {
@@ -100,15 +114,35 @@ describe("shared model capabilities", () => {
     } finally { fs.rmSync(root, { recursive: true, force: true }); }
   });
 
+  it("shows the current choices on the right setup routes", () => {
+    const output = vi.spyOn(console, "log").mockImplementation(() => {});
+    for (const route of ["openai", "codex", "anthropic", "openai-compatible"] as const) {
+      output.mockClear();
+      describeModelChoices(route);
+      const guidance = output.mock.calls.flat().join(" ");
+      if (route === "openai-compatible") {
+        expect(guidance).not.toContain("Recommended:");
+      } else if (route === "anthropic") {
+        expect(guidance).toContain("Recommended: claude-opus-5-6");
+        for (const id of ["claude-sonnet-5-6", "claude-fable-5-2", "claude-haiku-5-5"]) expect(guidance).toContain(id);
+        expect(guidance).not.toContain("claude-mythos");
+      } else {
+        expect(guidance).toContain("Recommended: gpt-6.2-sol");
+        for (const id of ["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.1-terra"]) expect(guidance).toContain(id);
+        expect(guidance).not.toContain("gpt-5.6-terra");
+      }
+    }
+  });
+
   it("recommends current models while retaining saved IDs", () => {
     const config = createDefaultConfigObject();
-    expect(config.runtime.providers[0]).toMatchObject({ defaultModel: "gpt-6.1-sol", reasoningEffort: "xhigh" });
-    expect(DEFAULT_ANTHROPIC_MODEL).toBe("claude-opus-5-5");
+    expect(config.runtime.providers[0]).toMatchObject({ defaultModel: "gpt-6.2-sol", reasoningEffort: "xhigh" });
+    expect(DEFAULT_ANTHROPIC_MODEL).toBe("claude-opus-5-6");
     config.runtime.providers = [{ id: "openai-main", type: "openai", defaultModel: "gpt-6-sol" }];
     expect(parseConfig(config).runtime.providers[0]).toEqual(config.runtime.providers[0]);
     config.runtime.providers = [{ id: "openai-main", type: "codex", defaultModel: "gpt-5.4" }];
     expect(parseConfig(config).runtime.providers[0].defaultModel).toBe("gpt-5.4");
-    expect(retiredModelReplacement("codex", "gpt-5.4")).toBe("gpt-6.1-sol");
+    expect(retiredModelReplacement("codex", "gpt-5.4")).toBe("gpt-6.2-sol");
     expect(retiredModelReplacement("openai", "gpt-5.4")).toBeUndefined();
     expect(retiredModelReplacement("codex", "constructor")).toBeUndefined();
     expect(retiredModelReplacement("codex", "__proto__")).toBeUndefined();
@@ -144,7 +178,7 @@ describe("shared model capabilities", () => {
       config.runtime.providers = [{ id: "openai-main", type: "codex", defaultModel: "gpt-5.4" }];
       const before = JSON.stringify(config);
       const result = await validateSetupReadiness({ config, env: {}, configPath: path.join(root, "config.toml"), envFilePath: path.join(root, "env"), installDir: root, skipService: true, skipBindAvailabilityCheck: true, timezoneConfirmed: true });
-      expect(result.errors.find(item => item.code === "provider.codex_model_retired")?.hint).toContain("gpt-6.1-sol");
+      expect(result.errors.find(item => item.code === "provider.codex_model_retired")?.hint).toContain("gpt-6.2-sol");
       expect(JSON.stringify(config)).toBe(before);
       const fetch = vi.spyOn(globalThis, "fetch");
       const adapter = new CodexProviderAdapter({ id: "c", defaultModel: "gpt-5.4" });
@@ -198,18 +232,18 @@ describe("shared model capabilities", () => {
     expect(select).toHaveBeenCalledTimes(2);
   });
 
-  it.each(["OpenAI", "Codex", "Azure Foundry"])("labels the GPT-6.1 Sol recommendation and preserves saved/default effort for %s", async label => {
+  it.each(["OpenAI", "Codex", "Azure Foundry"])("labels the GPT-6.2 Sol recommendation and preserves saved/default effort for %s", async label => {
     const route = label === "OpenAI" ? "openai" : label === "Codex" ? "codex" : "azure-foundry";
     const select = vi.fn().mockImplementation(async (_message, _choices, initial) => initial);
     const prompts = { select } as unknown as PromptAdapter;
-    expect(recommendedReasoningEffort("gpt-6.1-sol", route)).toBe("xhigh");
-    expect(recommendedReasoningEffort("gpt-6.1-sol", "openai-compatible")).toBeUndefined();
-    expect(recommendedReasoningEffort("my-gpt-6.1-sol", route)).toBeUndefined();
+    expect(recommendedReasoningEffort("gpt-6.2-sol", route)).toBe("xhigh");
+    expect(recommendedReasoningEffort("gpt-6.2-sol", "openai-compatible")).toBeUndefined();
+    expect(recommendedReasoningEffort("my-gpt-6.2-sol", route)).toBeUndefined();
     expect(recommendedReasoningEffort("gpt-6-sol", route)).toBeUndefined();
-    expect(await promptReasoningEffort(prompts, label, "xhigh", "gpt-6.1-sol")).toBe("xhigh");
+    expect(await promptReasoningEffort(prompts, label, "xhigh", "gpt-6.2-sol")).toBe("xhigh");
     expect(select.mock.calls[0][1].find((choice: { value: string }) => choice.value === "xhigh").name).toContain("recommended for OpenAssist");
-    expect(await promptReasoningEffort(prompts, label, "low", "gpt-6.1-sol")).toBe("low");
-    expect(await promptReasoningEffort(prompts, label, undefined, "gpt-6.1-sol")).toBeUndefined();
+    expect(await promptReasoningEffort(prompts, label, "low", "gpt-6.2-sol")).toBe("low");
+    expect(await promptReasoningEffort(prompts, label, undefined, "gpt-6.2-sol")).toBeUndefined();
   });
 
   it("edits adaptive controls, legacy budgets, and disabled thinking", async () => {

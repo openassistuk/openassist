@@ -2,7 +2,7 @@
 
 Context capacity is an additional exact catalog capability, separate from reasoning/thinking controls. `0.2.5` admission uses dated capacities, explicit serving overrides and a labeled unknown fallback; it never infers an Azure deployment or compatible/Codex limit from a model name. See the [context engine](../architecture/context-engine.md#model-and-operator-limits).
 
-Catalog checked on 2026-10-01. Fresh OpenAI API-key and Codex account-login setup recommends `gpt-6.1-sol` with `xhigh`, with Astra, Luna, older Sol and GPT-5.6 Terra alternatives. Fresh Anthropic setup recommends `claude-opus-5-5` for complex autonomous work, with `claude-sonnet-5-5`, Fable 5.1, Haiku 5.5 and Haiku 4.5 alternatives. Anthropic released Sonnet 5.5 September 28 and reports Opus stronger for complex open-ended judgment, with Sonnet as a faster, cheaper complement. This supports our recommendation without establishing that Sonnet is generally poor or certifying OpenAssist-specific performance. `claude-mythos-5-1` is cataloged for invitation-only accounts, not advertised as generally available. The Haiku `claude-haiku-4-5` alias is also recognized.
+Catalog checked on December 31, 2026. Fresh OpenAI and Codex setups suggest `gpt-6.2-sol` with `xhigh`. Choose `gpt-6.3-astra` for demanding work, `gpt-6.1-terra` for speed, or Luna for high-volume tasks. Fresh Anthropic setup suggests `claude-opus-5-6`, with `claude-sonnet-5-6`, `claude-fable-5-2` and `claude-haiku-5-5` alternatives. Enter `claude-mythos-5-2` only if provisioned. Check the [Claude data retention requirements](https://platform.claude.com/docs/en/models/overview) before adopting Opus or Fable.
 
 Saved IDs are never automatically replaced. Azure always asks for your existing deployment name plus an optional underlying-model hint; the hint does not create a deployment or grant access. Actual access depends on account, region, quota and rollout. Unknown IDs receive no inferred optional capabilities.
 
@@ -10,23 +10,28 @@ Saved IDs are never automatically replaced. Azure always asks for your existing 
 
 | Route and model | Explicit reasoning efforts | Execution mode |
 | --- | --- | --- |
+| OpenAI and Azure `gpt-6.3-astra` | low, medium, high, xhigh, max | standard only |
+| OpenAI and Azure `gpt-6.2-sol`, `gpt-6.2-astra` | low, medium, high, xhigh, max | standard, pro |
+| OpenAI and Azure `gpt-6.1-terra` | none, low, medium, high, xhigh, max | standard, pro |
 | OpenAI API GPT-6.1 Sol | low, medium, high, xhigh, max | standard, pro |
 | OpenAI API older Sol/Luna | none, low, medium, high, xhigh, max | standard, pro |
-| OpenAI API Astra | low, medium, high, xhigh, max | standard, pro |
-| Codex GPT-6.1 Sol/Astra/older Sol/Luna | low, medium, high, xhigh, max | Provider-managed; no mode field |
+| OpenAI API GPT-6 Astra | low, medium, high, xhigh, max | standard, pro |
+| Codex all listed GPT-6 models including Terra | low, medium, high, xhigh, max | Provider-managed; no mode field |
 | Azure OpenAI GPT-6.1 Sol/Astra/older Sol/Luna | none, low, medium, high, xhigh, max | standard, pro |
 
-OpenAI and Azure use Responses for these models' tools. `reasoningEffort` and `reasoningMode` are independent. Fresh OpenAI config and new GPT-6.1 Sol setup suggest xhigh; saved explicit effort and omitted settings remain intact. Default omits the relevant field; OpenAI GPT-6.1 Sol then uses medium effort, and API/Azure mode defaults to standard. Xhigh is an OpenAssist recommendation with more reasoning time and potentially higher billed token usage. Pro increases work, potential token cost and latency; wizard labels that explicitly. It is not selected automatically. Existing GPT-5.6 API/Azure entries also support the new mode setting. Codex Ultra is a client orchestration feature and is not sent as a reasoning effort.
+OpenAI and Azure use Responses for these models' tools. `reasoningEffort` and `reasoningMode` are independent. Fresh OpenAI config and new GPT-6.2 Sol setup suggest xhigh; saved explicit effort and omitted settings remain intact. Default omits the relevant field; OpenAI GPT-6.1 Sol then uses medium effort, and API/Azure mode defaults to standard. Xhigh is an OpenAssist recommendation with more reasoning time and potentially higher billed token usage. Pro increases work, potential token cost and latency; wizard labels that explicitly. It is not selected automatically. Existing GPT-5.6 API/Azure entries also support the new mode setting. Codex Ultra is a client orchestration feature and is not sent as a reasoning effort.
 
 Azure Astra and GPT-6.1 Sol follow Microsoft's deployment feature table, which explicitly includes none. OpenAI's specifications exclude none on both models. These entries are intentionally separate, with tests to prevent one route overwriting the other. Azure none still requires verification against the operator's actual deployment; no live deployment was available for this change.
 
-OpenAI Astra and GPT-6.1 Sol omit temperature. Other cataloged GPT-6 API/Azure requests omit temperature unless effort is explicitly none. Codex retains its existing stream, instructions, session/account headers and refresh behavior. No async tools, subagents, built-in vendor tools, prompt-cache changes or larger context limits are enabled by a model selection.
+OpenAI Astra and GPT-6.1 Sol omit temperature. For the four new IDs, only Terra with explicit none sends temperature. Choosing Astra 6.3 with saved Pro mode requires a reset or another model. Persistent reasoning, Ultra and new media tools are outside the OpenAssist request contract. Other cataloged GPT-6 API/Azure requests omit temperature unless effort is explicitly none. Codex retains its existing stream, instructions, session/account headers and refresh behavior. No async tools, subagents, built-in vendor tools, prompt-cache changes or larger context limits are enabled by a model selection.
+
+The [Astra 6.3 model](https://developers.openai.com/api/docs/models/gpt-6.3-astra), [migration rules](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md), [Astra 6.2](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [Sol 6.2](https://developers.openai.com/api/docs/models/gpt-6.2-sol) and [Terra 6.1](https://developers.openai.com/api/docs/models/gpt-6.1-terra) references establish the new controls and API limits. Each has a 1,050,000-token context window, 922,000 maximum input and 128,000 maximum output. Microsoft lists these limits for the corresponding Azure models. Codex serving limits remain account-dependent.
 
 Sources: [OpenAI GPT-6 migration rules](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra), [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol), [older Sol](https://developers.openai.com/api/docs/models/gpt-6-sol), [Luna](https://developers.openai.com/api/docs/models/gpt-6-luna), [reasoning modes](https://developers.openai.com/api/docs/guides/reasoning), [Codex model controls](https://learn.chatgpt.com/docs/models), and [Azure reasoning features](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning).
 
 ## Full conversational catalog
 
-The October 1 audit includes every non-deprecated general-purpose OpenAI conversational family in the official catalog, plus retained legacy families, the active Claude families, verified aliases and documented OpenAI snapshot pins. Retained retired IDs remain readable for explicit repair. These tables describe OpenAssist's supported controls; a catalog entry does not grant account access or Azure deployment availability.
+This catalog covers conversational models compatible with the existing transports, including exact API aliases and snapshot pins. Retained retired IDs remain readable for explicit repair. These tables describe OpenAssist's supported controls; a catalog entry does not grant account access or Azure deployment availability.
 
 | OpenAI model IDs | Routes with verified controls | Reasoning efforts |
 | --- | --- | --- |
@@ -50,16 +55,18 @@ GPT-6 controls are listed above. Azure Codex effort entries also follow Microsof
 
 OpenAI's documented pins are recognized exactly: GPT-5/Mini/Nano (2025-08-07), GPT-5.1 (2025-11-13), GPT-5.2/Pro (2025-12-11), GPT-5.4/Pro (2026-03-05), GPT-5.4 Mini/Nano (2026-03-17), GPT-5.5/Pro (2026-04-23), GPT-5 Pro (2025-10-06), GPT-4.1/Mini/Nano (2025-04-14), GPT-4o (2024-05-13, 2024-08-06, 2024-11-20), GPT-4o Mini (2024-07-18), o1 (2024-12-17), o3/o4-mini (2025-04-16), o3-mini (2025-01-31), and o3-pro (2025-06-10). These pins inherit API capabilities only. Invented date suffixes, Azure deployment names and generic served IDs do not.
 
-The release inventory also includes GPT-Image-2.5 Sunburst/Flare, GPT-Live 1, GPT-Realtime-2.1/Mini and transcription models. They use image/audio/realtime contracts, so they are not offered as OpenAssist assistant model IDs. GPT-Rosalind requires its separate approved research access; no per-model transport/control specification was available to verify here. No unreleased GPT-6.1 Astra/Luna is added. The separate October 16 Anthropic audit below adds released Haiku 5.5.
+Image, realtime, transcription and audio-only endpoints require different transports. Restricted models that require separate approval or additional request fields, such as [GPT-6.2 Cyber](https://developers.openai.com/api/docs/models/gpt-6.2-cyber), are outside the general setup list. SDK names alone do not establish support for specialized research, legal or healthcare endpoints.
 
 Sources: [complete OpenAI catalog](https://developers.openai.com/api/docs/models/all), [API changelog](https://developers.openai.com/api/docs/changelog), [GPT-5.5](https://developers.openai.com/api/docs/models/gpt-5.5), [GPT-5.5 Pro](https://developers.openai.com/api/docs/models/gpt-5.5-pro), [GPT-5 Pro](https://developers.openai.com/api/docs/models/gpt-5-pro), [GPT-5.6 alias](https://developers.openai.com/api/docs/models/gpt-5.6-sol), and [Daybreak access](https://developers.openai.com/api/docs/models/gpt-daybreak-blue-latest).
 
 ## Claude settings and replay
 
-Anthropic-specific controls and lifecycle were rechecked October 16, 2026 against the official model, effort, thinking and deprecation pages. Add Haiku 5.5 without changing saved IDs or the Opus 5.5 recommendation; the separate OpenAI/Azure audit dates above remain historical.
+The [Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide), [Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide) and [Fable/Mythos 5.2](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide) migration guides confirm adaptive thinking, default effort and prefix checks. Each model has a 1,000,000-token window and supports 128,000 output tokens.
 
 | Model | Thinking modes | Efforts | Omitted effort |
 | --- | --- | --- | --- |
+| Opus 5.6 / Sonnet 5.6 | adaptive only | low, medium, high, xhigh, max | medium |
+| Fable 5.2 / Mythos 5.2 | adaptive only | low, medium, high, xhigh, max | high |
 | Opus 5.5 | adaptive only | low, medium, high, xhigh, max | medium |
 | Sonnet 5.5 | adaptive (OpenAssist-supported subset) | low, medium, high, xhigh, max | high |
 | Haiku 5.5 | adaptive, disabled at high effort or below | low, medium, high, xhigh, max | medium |
@@ -74,11 +81,11 @@ Anthropic-specific controls and lifecycle were rechecked October 16, 2026 agains
 
 `thinkingMode` and `thinkingEffort` are optional. Leaving them unset preserves provider defaults. Opus 5 additionally requires adaptive thinking at xhigh/max; Opus 5.5 and Fable/Mythos 5/5.1 require it at every effort. All Mythos versions are invitation-only; the Fable line is publicly available. Opus 4.7/4.8 reject manual budgets; Opus/Sonnet 4.6 retain them despite upstream deprecation. Opus 4.5 accepts effort alongside its budget but excludes xhigh/max. Sonnet 5.5 rejects disabled/manual thinking. Its new between_tools mode is not exposed by OpenAssist because it requires different handling of edits to earlier history; use adaptive thinking. Legacy budget-only configurations keep their manual meaning on compatible models. Manual budget plus adaptive/disabled mode is invalid. Quickstart asks before resetting incompatible saved thinking; wizard supplies the full editor.
 
-`maxOutputTokens` optionally bounds total thinking plus visible output. Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable/Mythos 5/5.1 and Mythos Preview default to 16384 with a 128000 maximum. Other models retain 4096 or manual budget plus 1024 when larger. Opus/Sonnet/Haiku 4.5 are limited to 64000; Opus/Sonnet 4.6 and Opus 4.7/4.8 allow 128000. A manual budget must be smaller than the output limit. Higher effort may exhaust a small allowance before useful text appears; explicitly adjust the limit or reduce effort. Request-level maxTokens can override the configured output limit.
+`maxOutputTokens` optionally bounds total thinking plus visible output. Opus/Sonnet 5.6 and 5.5, Haiku 5.5, Fable/Mythos 5/5.1/5.2 and Mythos Preview default to 16384 with a 128000 maximum. Other models retain 4096 or manual budget plus 1024 when larger. Opus/Sonnet/Haiku 4.5 are limited to 64000; Opus/Sonnet 4.6 and Opus 4.7/4.8 allow 128000. A manual budget must be smaller than the output limit. Higher effort may exhaust a small allowance before useful text appears; explicitly adjust the limit or reduce effort. Request-level maxTokens can override the configured output limit.
 
 Models with prefix-bound thinking, and any Claude request above 16384 output tokens, stream internally through the SDK and fold into OpenAssist's completed ChatResponse. This avoids the SDK's long non-streaming request restriction. Text is selected by block type; raw thinking, including empty signed blocks, is kept for durable replay rather than channel display. Tools remain automatic and sequentially executed by the runtime; forced tool choice is not sent.
 
-Opus 5.5/Sonnet 5.5/Fable/Mythos 5.1 bind thinking to the conversation prefix. OpenAssist's bounded history, runtime guidance and access-controlled tool list can change that prefix. These requests therefore send `anthropic-beta: thinking-binding-controls-2026-08-01` and adaptive thinking with `block_binding.prefix_mismatch_behavior = "drop_block"`. The API preserves valid blocks and discards stale ones; complete tool-use/results remain replayed. This does not bypass signature checks or persist unbounded history. Custom gateways for these models must support that documented beta contract. Model binding across switches is handled upstream. No beta progress display or fallback-credit behavior is enabled.
+Opus/Sonnet 5.6 and 5.5, Haiku 5.5 with adaptive thinking, and Fable/Mythos 5.2 and 5.1 bind thinking to the conversation prefix. OpenAssist's bounded history, runtime guidance and access-controlled tool list can change that prefix. These requests therefore send `anthropic-beta: thinking-binding-controls-2026-08-01` and adaptive thinking with `block_binding.prefix_mismatch_behavior = "drop_block"`. The API preserves valid blocks and discards stale ones; complete tool-use/results remain replayed. This does not bypass signature checks or persist unbounded history. Custom gateways for these models must support that documented beta contract. Model binding across switches is handled upstream. No beta progress display or fallback-credit behavior is enabled.
 
 Sources: [Claude model lineup](https://platform.claude.com/docs/en/models/overview), [Sonnet 5.5 announcement](https://www.anthropic.com/claude-sonnet-5-5), [Sonnet 5.5 migration](https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5), [Opus 5.5 migration](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide), [Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [effort](https://platform.claude.com/docs/en/build-with-claude/effort), and [preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking).
 
@@ -92,11 +99,15 @@ Retirement is route-specific and checked against the announced UTC date. Retired
 
 | Route | Announced retired/deprecated IDs | Repair |
 | --- | --- | --- |
-| Codex | GPT-5.4/Mini retired August 31; GPT-5.3-Codex-Spark retired September 14 | Explicitly select GPT-6.1 Sol or Luna as appropriate |
-| Codex | GPT-5.5 retires October 14; GPT-5.2 and GPT-5.3-Codex deprecated without a recorded retirement date | Choose a current model available to your account; API GPT-5.5 remains available |
+| Codex | GPT-5.6 Sol and Terra transitioned in December 2026, with workspace exceptions | OpenAssist warns and suggests GPT-6.2 Sol or GPT-6.1 Terra |
+| OpenAI API | GPT-4o, GPT-4o Mini, GPT-4.1 and GPT-4.1 Mini and corresponding active pins retire January 14, 2027 | Choose GPT-6 Luna |
+| OpenAI API | GPT-5.1, GPT-5.3 Codex and GPT-5.4 Nano retire April 1, 2027 | Choose GPT-6.2 Sol for the first two and GPT-6 Luna for Nano |
+| Anthropic | Opus 4.5 alias and dated model retire January 22, 2027 | Choose Opus 5.6 and explicitly reset incompatible thinking settings |
+| Codex | GPT-5.4/Mini retired August 31; GPT-5.3-Codex-Spark retired September 14 | Explicitly select GPT-6.2 Sol or Luna as appropriate |
+| Codex | GPT-5.5 retired October 14; GPT-5.2 and GPT-5.3-Codex deprecated without a recorded retirement date | Choose a current model available to your account; API GPT-5.5 remains available |
 | OpenAI API | GPT-5-Codex, GPT-5.1-Codex/Max/Mini and GPT-5.2-Codex retired July 23; older GPT-5/5.1 Chat aliases retired July 23 and GPT-5.2/5.3 Chat aliases August 10 | Select the recorded replacement through wizard; no silent alias rewrite |
-| OpenAI API | o1, o3-mini, o4-mini, GPT-4.1 Nano and the specific GPT-4o 2024-05-13 pin retire October 23 | Replace before the date; current GPT-4o alias and other listed pins are unaffected |
-| Anthropic | Sonnet 4.5 deprecated September 30, retires November 30 | Move to Sonnet 5.5, explicitly reset incompatible manual settings |
+| OpenAI API | o1, o3-mini, o4-mini, GPT-4.1 Nano and the specific GPT-4o 2024-05-13 pin retired October 23, 2026 | Repair the specific retired selection in wizard |
+| Anthropic | Sonnet 4.5 retired November 30, 2026 | Move to Sonnet 5.5, explicitly reset incompatible manual settings |
 | Anthropic | Sonnet 3.7 retired February 19; Sonnet/Opus 4 retired June 15; Opus 4.1 retired August 5 | Choose the cataloged Sonnet 4.6 or Opus 4.8 replacement, or explicitly choose the latest model |
 | Anthropic | Mythos Preview deprecated, retirement unannounced | Use Mythos 5.1 if provisioned |
 

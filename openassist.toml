@@ -66,7 +66,7 @@ systemdFilesystemAccess = "hardened"
 [[runtime.providers]]
 id = "openai-main"
 type = "openai"
-defaultModel = "gpt-6.1-sol"
+defaultModel = "gpt-6.2-sol"
 # Optional for supported OpenAI Responses-model families:
 reasoningEffort = "xhigh"
 
@@ -74,7 +74,7 @@ reasoningEffort = "xhigh"
 # [[runtime.providers]]
 # id = "codex-main"
 # type = "codex"
-# defaultModel = "gpt-6.1-sol"
+# defaultModel = "gpt-6.2-sol"
 # Optional for supported Codex Responses-model families:
 # reasoningEffort = "xhigh"
 # Link later with:
@@ -86,7 +86,7 @@ reasoningEffort = "xhigh"
 # [[runtime.providers]]
 # id = "anthropic-main"
 # type = "anthropic"
-# defaultModel = "claude-sonnet-5"
+# defaultModel = "claude-opus-5-6"
 # thinkingMode = "adaptive"
 # thinkingEffort = "high"
 

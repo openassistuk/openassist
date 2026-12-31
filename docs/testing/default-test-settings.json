@@ -39,7 +39,7 @@
     "type": "openai",
     "authMode": "api-key",
     "displayName": "openai-main",
-    "model": "gpt-6.1-sol",
+    "model": "gpt-6.2-sol",
     "baseUrl": "default",
     "reasoningEffort": "xhigh",
     "credentialEnvVar": "OPENASSIST_PROVIDER_OPENAI_MAIN_API_KEY",

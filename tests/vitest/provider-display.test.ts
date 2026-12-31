@@ -100,7 +100,7 @@ describe("provider display helpers", () => {
       type: "codex",
       defaultModel: "gpt-5.6-terra",
       reasoningEffort: "medium"
-    })).toBe("Reasoning effort: medium");
+    })).toBe("Reasoning effort: medium; model deprecated; replacement: gpt-6.1-terra");
     expect(providerTuningLabel({
       id: "anthropic-main",
       type: "anthropic",
@@ -134,7 +134,7 @@ describe("provider display helpers", () => {
       tuningLabel: "Reasoning effort: high"
     });
     expect(formatProviderMenuLabel(config.runtime.providers[1]!)).toBe(
-      "codex-main (Codex (OpenAI account login), gpt-5.6-terra, Reasoning effort: Default (provider default))"
+      "codex-main (Codex (OpenAI account login), gpt-5.6-terra, Reasoning effort: Default (provider default); model deprecated; replacement: gpt-6.1-terra)"
     );
 
     config.runtime.providers.push({

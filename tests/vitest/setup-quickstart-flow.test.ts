@@ -223,7 +223,7 @@ describe("setup quickstart flow", () => {
     expect(result.saved).toBe(true);
     expect(state.config.runtime.providers).toHaveLength(1);
     const provider = state.config.runtime.providers[0];
-    expect(provider.defaultModel).toBe(route === "anthropic" ? "claude-opus-5-5" : route === "openai-compatible" ? "backend-model" : "gpt-6.1-sol");
+    expect(provider.defaultModel).toBe(route === "anthropic" ? "claude-opus-5-6" : route === "openai-compatible" ? "backend-model" : "gpt-6.2-sol");
     if (route === "openai" || route === "codex") expect(provider).toHaveProperty("reasoningEffort", "xhigh");
     else expect(provider).not.toHaveProperty("reasoningEffort");
     if (route === "openai-compatible") expect(input.mock.calls.find(call => call[0] === "Default model")?.[1]).toBe("");
@@ -767,7 +767,7 @@ describe("setup quickstart flow", () => {
         {
           id: "openai-main",
           type: "openai",
-          defaultModel: "gpt-6.1-sol",
+          defaultModel: "gpt-6.2-sol",
           reasoningEffort: "xhigh"
         },
         {

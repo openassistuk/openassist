@@ -210,6 +210,7 @@ describe("verified lifecycle releases",()=>{
     const archive=(entries:Record<string,unknown>[])=>gzipSync(Buffer.concat([...entries.map(entry=>{const header=new tar.Header({size:0,mode:0o644,...entry});header.encode();return header.block;}),Buffer.alloc(1024)]));
     for(const entries of [
       [{path:"../escape",type:"File"}], [{path:"/absolute",type:"File"}], [{path:"a:b",type:"File"}],
+      [{path:"dir/link",type:"SymbolicLink",linkpath:"../../outside"}], [{path:"C:/outside",type:"File"}],
       [{path:"same",type:"File"},{path:"same",type:"File"}], [{path:"fifo",type:"FIFO"}],
       [{path:"link",type:"SymbolicLink",linkpath:"/outside"}], [{path:"link",type:"Link",linkpath:"../outside"}],
       [{path:"link",type:"SymbolicLink",linkpath:"inside"},{path:"link/file",type:"File"}],

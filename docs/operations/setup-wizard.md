@@ -323,7 +323,9 @@ The provider editor prints current recommendations without overwriting saved IDs
 
 Anthropic compatibility: the verified `claude-opus-4-5` alias retains manual `thinkingBudgetTokens` exactly like `claude-opus-4-5-20251101`. Quickstart preserves compatible saved thinking settings. If a selected model rejects them (for example, Sonnet 5 with an old manual budget), quickstart asks before resetting to provider defaults. The default answer is No, which returns to model selection so the operator can keep the previous model/settings. Saving remains subject to normal validation; wizard provides the full thinking editor.
 
-Current-model tuning: OpenAI/Azure show a separate execution-mode prompt only for verified models, with explicit Pro cost guidance; Codex does not. Opus 5.5/Fable 5.1/Mythos 5.1 offer Default/adaptive plus five efforts and an optional total-output ceiling. Blank ceiling uses 16384 on these models. Invalid numeric limits re-prompt; config validation remains blocking.
+GPT-6.3 Astra accepts standard mode only in OpenAssist. GPT-6.2 Sol and Astra accept standard or pro. All three support low, medium, high, xhigh and max. GPT-6.1 Terra adds none for OpenAI and Azure. Codex uses the five fixed efforts on all four models and has no mode setting.
+
+Current-model tuning: OpenAI/Azure show a separate execution-mode prompt only for verified models, with explicit Pro cost guidance; Codex does not. Opus 5.6, Sonnet 5.6, Fable 5.2 and Mythos 5.2 offer Default/adaptive plus five efforts and an optional total-output ceiling. Blank ceiling uses 16384 on these models. Invalid numeric limits re-prompt; config validation remains blocking.
 
 Anthropic add/edit asks for `workspaceId` before thinking controls. Use the Claude Console workspace ID for multi-workspace keys; blank removes the explicit selection for a workspace-scoped key. Quickstart offers the same auth requirement. See [provider/channel readiness](provider-channel-readiness.md).
 
@@ -333,6 +335,6 @@ A successful validated wizard save marks recorded onboarding complete. Default p
 
 See the [native reminder contract](../interfaces/scheduler-and-time.md#managed-one-shot-reminders) and [resolution matrix](../testing/ubuntu-live-test-resolution.md).
 
-New OpenAI/Codex providers suggest GPT-6.1 Sol with xhigh. Azure suggests xhigh only for the exact GPT-6.1 Sol underlying-model hint; it still sends the deployment name. Editing a saved provider retains its effort, including omission. New Anthropic providers suggest Opus 5.5 with provider-default medium effort; Sonnet 5.5 is available with adaptive thinking. See [model compatibility](../providers/model-compatibility.md) for supported choices and cost tradeoffs.
+New OpenAI/Codex providers suggest GPT-6.2 Sol with xhigh. Azure suggests xhigh only for the exact GPT-6.2 Sol underlying-model hint; it still sends the deployment name. Editing a saved provider retains its effort, including omission. New Anthropic providers suggest Opus 5.6 with provider-default medium effort; Sonnet 5.6, Fable 5.2 and Haiku 5.5 are alternatives. See [model compatibility](../providers/model-compatibility.md) for supported choices and cost tradeoffs.
 
 The October 1 full-catalog audit includes missing older current generations, exact aliases/API pins and lifecycle dates. Original GPT-5 API/Azure alone offers minimal effort. Retired cataloged models require an explicit edit; upcoming retirements warn in readiness/status. Azure deployment names and generic backend IDs remain operator-defined. Opus 4.5 effort works alongside manual thinking, with a 64000-token total-output maximum. See the [complete model matrix](../providers/model-compatibility.md).

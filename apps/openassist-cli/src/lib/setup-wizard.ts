@@ -176,8 +176,11 @@ export async function promptReasoningMode(prompts: PromptAdapter, route: "openai
 
 export function describeModelChoices(type: ProviderType, currentModel?: string): void {
   if (type === "openai" || type === "codex") console.log(`Recommended: ${DEFAULT_OPENAI_MODEL}. Alternatives: ${OPENAI_MODEL_ALTERNATIVES.join(", ")}. Custom model IDs remain supported.`);
-  if (type === "anthropic") console.log(`Recommended: ${DEFAULT_ANTHROPIC_MODEL}. Alternatives: ${ANTHROPIC_MODEL_ALTERNATIVES.join(", ")}. Custom model IDs remain supported.`);
-  if (type === "openai-compatible") console.log("Enter the model ID served by your backend. This route uses Chat Completions; GPT-6.1 Sol tool calling requires the OpenAI Responses route.");
+  if (type === "anthropic") {
+    console.log(`Recommended: ${DEFAULT_ANTHROPIC_MODEL}. Alternatives: ${ANTHROPIC_MODEL_ALTERNATIVES.join(", ")}. Custom model IDs remain supported.`);
+    console.log("Check account access and data retention requirements before choosing Opus or Fable.");
+  }
+  if (type === "openai-compatible") console.log("Enter the model ID served by your backend. This route uses Chat Completions. Use the OpenAI Responses route for GPT-6 tool calling.");
   const replacement = currentModel && retiredModelReplacement(type, currentModel);
   if (replacement) console.log(`Saved model ${currentModel} retired on the ${type} route. Enter ${replacement} explicitly to replace it; keeping the old ID leaves readiness blocked.`);
 }
@@ -220,6 +223,7 @@ export async function promptAzureFoundryUnderlyingModel(
   initial = ""
 ): Promise<string | undefined> {
   console.log("- Azure sends your deployment name in the outgoing model field.");
+  console.log(`- Examples of underlying model IDs: ${[DEFAULT_OPENAI_MODEL, ...OPENAI_MODEL_ALTERNATIVES].filter(id => modelCapabilities(id, "azure-foundry")).join(", ")}.`);
   console.log("- If you know the underlying model family, add it here so OpenAssist can give better reasoning-effort and compatibility hints.");
   const value = await prompts.input(
     "Underlying model name (recommended for hints; blank if unknown)",

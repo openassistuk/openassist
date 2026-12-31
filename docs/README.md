@@ -74,7 +74,7 @@ Provider truth that stays consistent across setup and docs:
 - OpenAI is the public API-key route.
 - Codex is the separate OpenAI account-login route.
 - Codex is intentionally documented as Codex-only in this release.
-- Reasoning efforts are filtered by route and model. Fresh OpenAI/Codex recommend GPT-6.1 Sol with xhigh. Older OpenAI Sol/Luna and Azure GPT-6.1 Sol/Astra/Sol/Luna include `none` through `max`; OpenAI GPT-6.1 Sol/Astra and Codex GPT-6 models exclude `none`. API/Azure execution mode is independent of effort and is not a Codex setting.
+- Fresh OpenAI and Codex setups suggest `gpt-6.2-sol` with `xhigh`. Try `gpt-6.3-astra` for demanding work or `gpt-6.1-terra` for speed. Existing model IDs and saved effort, including omission, are preserved. GPT-6.3 Astra accepts standard mode only in OpenAssist. GPT-6.2 Sol and Astra accept standard or pro. All three support low, medium, high, xhigh and max. GPT-6.1 Terra adds none for OpenAI and Azure. Codex uses the five fixed efforts on all four models and has no mode setting.
 - Anthropic uses model-specific adaptive/manual/disabled thinking and effort controls, with explicit output limits. Manual budgets remain available only on compatible models. Multi-workspace keys can select `workspaceId` in setup.
 - Azure Foundry is the Azure resource-style `/openai/v1/` route with API-key or Entra host auth and a required deployed Azure deployment name.
 
@@ -244,7 +244,7 @@ Setup readiness rejects malformed bind addresses before network probing; see [in
 
 Current source builds require Node.js `>=24.24.0 <25`; packaged releases carry their own runtime. Existing source hosts on older Node versions must update both shell and service runtimes before using the new source release. Follow the [backup, service verification and rollback procedure](operations/upgrade-and-rollback.md#node-24-runtime-migration); saved configuration, model IDs, credentials and conversations are preserved.
 
-pnpm 12.29.0 ships a native executable. Bootstrap and CI install it through npm with `--allow-scripts=pnpm`; Corepack is no longer used. Workspace build permissions remain explicitly listed in `pnpm-workspace.yaml` under `allowBuilds`. Dependency audits invoke the package-manager executable directly on Linux, macOS and Windows and retain both complete JSON reports under `coverage/audit`.
+pnpm 12.31.0 ships a native executable. Bootstrap and CI install it through npm with `--allow-scripts=pnpm`; Corepack is no longer used. Workspace build permissions remain explicitly listed in `pnpm-workspace.yaml` under `allowBuilds`. Dependency audits invoke the package-manager executable directly on Linux, macOS and Windows and retain both complete JSON reports under `coverage/audit`.
 
 Current provider choices, route-specific reasoning modes, Claude output budgets and verified source dates are documented in [model compatibility](providers/model-compatibility.md). The [current-model ExecPlan](execplans/current-provider-models-2026-09.md) records the implementation and verification evidence.
 
@@ -253,6 +253,7 @@ Provider/authentication/channel maintenance: [current dependency and harness rea
 ## Managed release lifecycle
 
 - [Release maintenance](operations/release-maintenance.md): signed packaging, private runtime, publication prerequisites and four-platform verification.
+- [v0.2.9 maintenance notes](releases/v0.2.9.md) and [verification plan](execplans/maintenance-0.2.9-2026-12-31.md) cover the source candidate and its publication gates.
 - [v0.2.8 maintenance notes](releases/v0.2.8.md): current signed tar/runtime/dependency security maintenance, explicit updates and verified four-target public installation.
 - [v0.2.7 maintenance notes](releases/v0.2.7.md): earlier signed Node security/SDK/tooling maintenance release, explicit update/rollback guidance and four-target public verification.
 - [v0.2.6 maintenance notes](releases/v0.2.6.md): earlier signed dependency/decoder/CI maintenance release, retained context/auth/lifecycle contracts, explicit update/rollback guidance and four-target public verification.
@@ -279,4 +280,4 @@ Native release jobs include a separate signing contract check using ephemeral te
 
 Stable v0.2.0 is published from merged preparation PR #69. The [release ExecPlan](execplans/stable-0.2.0-release.md) records exact-revision checks, signing/publication and four-target public-install evidence. Additional fresh-host provider/channel retesting remains unverified; baseline passes do not certify every integration.
 
-The complete October 1 conversational catalog audit, exact aliases/pins and route-specific retirement handling are documented in [model compatibility](providers/model-compatibility.md). October 2026 model recommendations and verification are tracked in the [model recommendation ExecPlan](execplans/model-recommendations-2026-10.md). Opus 5.5 is the Anthropic recommendation; Sonnet 5.5 is the cheaper alternative with adaptive thinking support. Generic setup requires the model ID actually served by its backend.
+Fresh Anthropic setups suggest `claude-opus-5-6`. Alternatives include `claude-sonnet-5-6`, `claude-fable-5-2` and `claude-haiku-5-5`. The catalog also recognizes `claude-mythos-5-2` for approved accounts. See [the conversational catalog](providers/model-compatibility.md) for verified aliases, context limits and dated retirement guidance. Generic setup requires the model ID actually served by its backend.

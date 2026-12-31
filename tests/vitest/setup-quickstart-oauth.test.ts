@@ -122,7 +122,7 @@ function validCodexQuickstartAnswers(bindPort: number, extra: string[] = []): st
     "Keep answers practical",
     "codex",
     "codex-main",
-    "gpt-5.6-terra",
+    "gpt-6.1-terra",
     "default",
     "telegram",
     "telegram-main",
@@ -151,7 +151,7 @@ describe("setup quickstart oauth path", () => {
       {
         id: "codex-main",
         type: "codex",
-        defaultModel: "gpt-5.6-terra",
+        defaultModel: "gpt-6.1-terra",
       }
     ];
     state.config.runtime.defaultProviderId = "codex-main";
@@ -315,7 +315,7 @@ describe("setup quickstart oauth path", () => {
       {
         id: "codex-main",
         type: "codex",
-        defaultModel: "gpt-5.6-terra"
+        defaultModel: "gpt-6.1-terra"
       }
     ];
     state.config.runtime.defaultProviderId = "codex-main";
@@ -450,7 +450,7 @@ describe("setup quickstart oauth path", () => {
       {
         id: "codex-main",
         type: "codex",
-        defaultModel: "gpt-5.6-terra"
+        defaultModel: "gpt-6.1-terra"
       }
     ];
     state.config.runtime.defaultProviderId = "codex-main";
@@ -585,7 +585,7 @@ describe("setup quickstart oauth path", () => {
       {
         id: "codex-main",
         type: "codex",
-        defaultModel: "gpt-5.6-terra",
+        defaultModel: "gpt-6.1-terra",
       }
     ];
     state.config.runtime.defaultProviderId = "codex-main";
@@ -739,7 +739,7 @@ describe("setup quickstart oauth path", () => {
       {
         id: "codex-main",
         type: "codex",
-        defaultModel: "gpt-5.6-terra"
+        defaultModel: "gpt-6.1-terra"
       }
     ];
     state.config.runtime.defaultProviderId = "codex-main";
@@ -891,7 +891,7 @@ describe("setup quickstart oauth path", () => {
       {
         id: "codex-main",
         type: "codex",
-        defaultModel: "gpt-5.6-terra"
+        defaultModel: "gpt-6.1-terra"
       }
     ];
     state.config.runtime.defaultProviderId = "codex-main";

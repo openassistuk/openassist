@@ -56,7 +56,7 @@ describe("setup wizard runtime flow", () => {
       const state = loadSetupWizardState(path.join(root, "config.toml"), path.join(root, "env"));
       const setupAnswers = type === "openai" ? ["<default>", "", "<default>", "default", "false"]
         : type === "codex" ? ["<default>", "<default>"]
-        : type === "azure-foundry" ? ["resource", "openai-resource", "api-key", "operator-deployment", "gpt-6.1-sol", "", "<default>", "default", "false"]
+        : type === "azure-foundry" ? ["resource", "openai-resource", "api-key", "operator-deployment", "gpt-6.2-sol", "", "<default>", "default", "false"]
         : ["backend-model", "http://127.0.0.1:1234/v1", "false"];
       const prompts = new ScriptedPromptAdapter(["providers", "add", "new-main", type, ...setupAnswers, "back", "save"]);
       const input = vi.spyOn(prompts, "input");
@@ -67,7 +67,7 @@ describe("setup wizard runtime flow", () => {
         expect(provider).not.toHaveProperty("reasoningEffort");
         expect(input.mock.calls.find(call => call[0] === "Default model")?.[1]).toBe("");
       } else {
-        expect(provider).toMatchObject({ defaultModel: type === "azure-foundry" ? "operator-deployment" : "gpt-6.1-sol", reasoningEffort: "xhigh" });
+        expect(provider).toMatchObject({ defaultModel: type === "azure-foundry" ? "operator-deployment" : "gpt-6.2-sol", reasoningEffort: "xhigh" });
       }
     } finally { fs.rmSync(root, { recursive: true, force: true }); }
   });

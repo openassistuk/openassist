@@ -1,25 +1,37 @@
 import type { AnthropicThinkingEffort, ModelCapabilities, ModelLifecycle, OpenAIReasoningEffort, ProviderConfig } from "@openassist/core-types";
 
-export const DEFAULT_OPENAI_MODEL = "gpt-6.1-sol";
+export const DEFAULT_OPENAI_MODEL = "gpt-6.2-sol";
 export const DEFAULT_OPENAI_REASONING_EFFORT = "xhigh";
-export const DEFAULT_ANTHROPIC_MODEL = "claude-opus-5-5";
-export const OPENAI_MODEL_ALTERNATIVES = ["gpt-6-astra", "gpt-6-luna", "gpt-6-sol", "gpt-5.6-terra"] as const;
-export const ANTHROPIC_MODEL_ALTERNATIVES = ["claude-sonnet-5-5", "claude-fable-5-1", "claude-haiku-5-5", "claude-haiku-4-5-20251001"] as const;
+export const DEFAULT_ANTHROPIC_MODEL = "claude-opus-5-6";
+export const OPENAI_MODEL_ALTERNATIVES = ["gpt-6.3-astra", "gpt-6.1-terra", "gpt-6-luna", "gpt-6.2-astra", "gpt-6.1-sol", "gpt-6-astra", "gpt-6-sol"] as const;
+export const ANTHROPIC_MODEL_ALTERNATIVES = ["claude-sonnet-5-6", "claude-fable-5-2", "claude-haiku-5-5", "claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-1", "claude-haiku-4-5-20251001"] as const;
 export const OPENAI_REASONING_MODES = ["standard", "pro"] as const;
 export const OPENAI_REASONING_EFFORTS = ["none", "minimal", "low", "medium", "high", "xhigh", "max"] as const;
 export const ANTHROPIC_THINKING_MODES = ["adaptive", "enabled", "disabled"] as const;
 export const ANTHROPIC_THINKING_EFFORTS = ["low", "medium", "high", "xhigh", "max"] as const;
 const legacyReasoning = ["low", "medium", "high"] as const;
 const extendedReasoning = [...legacyReasoning, "xhigh"] as const;
+const fixedReasoning = [...extendedReasoning, "max"] as const;
 const currentReasoning = ["none", ...extendedReasoning, "max"] as const;
+// Dated route, capacity and retirement sources are in docs/providers/model-compatibility.md.
+const gptDecember2026 = ["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra"];
+const claudeDecember2026 = ["claude-opus-5-6", "claude-sonnet-5-6", "claude-fable-5-2", "claude-mythos-5-2"];
 const models: ModelCapabilities[] = [
+  // Responses fixed efforts only. Astra 6.3 has no Pro mode. Codex uses its own effort list.
+  ...gptDecember2026.map(id => ({
+    id, routes: ["openai", "azure-foundry"] as const, responses: true,
+    reasoningEfforts: id === "gpt-6.1-terra" ? currentReasoning : fixedReasoning,
+    reasoningModes: id === "gpt-6.3-astra" ? ["standard"] as const : OPENAI_REASONING_MODES,
+    ...(id === "gpt-6.1-terra" ? { temperatureRequiresNoReasoning: true } : { supportsTemperature: false }),
+    contextWindowTokens: 1_050_000, maxInputTokens: 922_000, maxOutputTokens: 128_000, limitsCheckedAt: "2026-12-31"
+  })),
   ...["gpt-6-sol", "gpt-6-luna", "gpt-5.6-terra", "gpt-5.6-sol", "gpt-5.6-luna"].map(id => ({ id, routes: ["openai", "azure-foundry"] as const, responses: true, reasoningEfforts: currentReasoning, reasoningModes: OPENAI_REASONING_MODES, temperatureRequiresNoReasoning: true })),
   { id: "gpt-5.6", routes: ["openai"], responses: true, reasoningEfforts: currentReasoning, reasoningModes: OPENAI_REASONING_MODES, temperatureRequiresNoReasoning: true },
   { id: "gpt-6.1-sol", routes: ["openai"], responses: true, reasoningEfforts: ["low", "medium", "high", "xhigh", "max"], reasoningModes: OPENAI_REASONING_MODES, supportsTemperature: false },
   // Microsoft's deployment matrix includes none, unlike OpenAI's API model.
   { id: "gpt-6.1-sol", routes: ["azure-foundry"], responses: true, reasoningEfforts: currentReasoning, reasoningModes: OPENAI_REASONING_MODES, temperatureRequiresNoReasoning: true },
   ...["gpt-5.6-terra", "gpt-5.6-sol", "gpt-5.6-luna"].map(id => ({ id, routes: ["codex"] as const, responses: true, reasoningEfforts: currentReasoning })),
-  ...["gpt-6.1-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna"].map(id => ({ id, routes: ["codex"] as const, responses: true, reasoningEfforts: ["low", "medium", "high", "xhigh", "max"] as const })),
+  ...[...gptDecember2026, "gpt-6.1-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna"].map(id => ({ id, routes: ["codex"] as const, responses: true, reasoningEfforts: fixedReasoning })),
   { id: "gpt-6-astra", routes: ["openai"], responses: true, reasoningEfforts: ["low", "medium", "high", "xhigh", "max"], reasoningModes: OPENAI_REASONING_MODES, supportsTemperature: false },
   // Azure's GPT-6 feature matrix explicitly includes none for its Astra deployment.
   // Keep this route separate from OpenAI's model-specific restriction.
@@ -44,7 +56,7 @@ const models: ModelCapabilities[] = [
   { id: "chat-latest", routes: ["openai"], responses: true, reasoningEfforts: [] },
   ...["gpt-4o", "gpt-4o-mini", "gpt-4.1", "gpt-4.1-mini", "gpt-4.1-nano"].map(id => ({ id, routes: ["openai"] as const, responses: false, reasoningEfforts: [] })),
   ...["gpt-4o", "gpt-4o-mini", "gpt-4.1", "gpt-4.1-mini", "gpt-4.1-nano"].map(id => ({ id, routes: ["azure-foundry"] as const, responses: true, reasoningEfforts: [] })),
-  ...["claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-1", "claude-mythos-5-1"].map(id => ({ id, routes: ["anthropic"] as const, responses: false, reasoningEfforts: [], thinkingModes: ["adaptive"] as const, thinkingEfforts: ANTHROPIC_THINKING_EFFORTS, supportsTemperature: false, defaultThinking: "adaptive" as const, defaultThinkingEffort: id === "claude-opus-5-5" ? "medium" as const : "high" as const, thinkingPrefixBinding: true, defaultMaxOutputTokens: 16_384, maxOutputTokens: 128_000 })),
+  ...[...claudeDecember2026, "claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-1", "claude-mythos-5-1"].map(id => ({ id, routes: ["anthropic"] as const, responses: false, reasoningEfforts: [], thinkingModes: ["adaptive"] as const, thinkingEfforts: ANTHROPIC_THINKING_EFFORTS, supportsTemperature: false, defaultThinking: "adaptive" as const, defaultThinkingEffort: ["claude-opus-5-5", "claude-opus-5-6", "claude-sonnet-5-6"].includes(id) ? "medium" as const : "high" as const, thinkingPrefixBinding: true, defaultMaxOutputTokens: 16_384, maxOutputTokens: 128_000 })),
   { id: "claude-haiku-5-5", routes: ["anthropic"], responses: false, reasoningEfforts: [], thinkingModes: ["adaptive", "disabled"], thinkingEfforts: ANTHROPIC_THINKING_EFFORTS, supportsTemperature: false, defaultThinking: "adaptive", defaultThinkingEffort: "medium", thinkingPrefixBinding: true, defaultMaxOutputTokens: 16_384, maxOutputTokens: 128_000 },
   ...["claude-sonnet-5", "claude-opus-5"].map(id => ({ id, routes: ["anthropic"] as const, responses: false, reasoningEfforts: [], thinkingModes: ["adaptive", "disabled"] as const, thinkingEfforts: ANTHROPIC_THINKING_EFFORTS, supportsTemperature: false, defaultThinking: "adaptive" as const, defaultThinkingEffort: "high" as const, maxOutputTokens: 128_000 })),
   ...["claude-fable-5", "claude-mythos-5"].map(id => ({ id, routes: ["anthropic"] as const, responses: false, reasoningEfforts: [], thinkingModes: ["adaptive"] as const, thinkingEfforts: ANTHROPIC_THINKING_EFFORTS, supportsTemperature: false, defaultThinking: "adaptive" as const, defaultThinkingEffort: "high" as const, defaultMaxOutputTokens: 16_384, maxOutputTokens: 128_000 })),
@@ -81,7 +93,7 @@ for (const entry of models) {
 // Evidence: official OpenAI model catalog, Claude context-windows and Azure reasoning tables (2026-10-16).
 const millionOpenAI = new Set(["gpt-6.1-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna", "gpt-5.6", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-5.5", "gpt-5.5-pro", "gpt-5.4", "gpt-5.4-pro"]);
 const fourHundredOpenAI = new Set(["gpt-5.4-mini", "gpt-5.4-nano", "gpt-5.2", "gpt-5.2-pro", "gpt-5.1", "gpt-5", "gpt-5-mini", "gpt-5-nano", "gpt-5-pro", "chat-latest"]);
-const millionClaude = new Set(["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-fable-5-1", "claude-mythos-5-1", "claude-fable-5", "claude-mythos-5", "claude-opus-5", "claude-sonnet-5", "claude-opus-4-8", "claude-opus-4-7", "claude-opus-4-6", "claude-sonnet-4-6", "claude-mythos-preview"]);
+const millionClaude = new Set([...claudeDecember2026, "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-fable-5-1", "claude-mythos-5-1", "claude-fable-5", "claude-mythos-5", "claude-opus-5", "claude-sonnet-5", "claude-opus-4-8", "claude-opus-4-7", "claude-opus-4-6", "claude-sonnet-4-6", "claude-mythos-preview"]);
 const legacyClaude = new Set(["claude-opus-4-5", "claude-opus-4-5-20251101", "claude-sonnet-4-5", "claude-sonnet-4-5-20250929", "claude-haiku-4-5", "claude-haiku-4-5-20251001",
   "claude-3-7-sonnet-latest", "claude-3-7-sonnet-20250219", "claude-sonnet-4-20250514", "claude-opus-4-20250514", "claude-opus-4-1", "claude-opus-4-1-20250805"]);
 for (const entry of models) {
@@ -99,11 +111,18 @@ for (const entry of models) {
   }
   if (millionClaude.has(entry.id) || legacyClaude.has(entry.id)) {
     entry.contextWindowTokens = millionClaude.has(entry.id) ? 1_000_000 : 200_000;
-    entry.limitsCheckedAt = "2026-10-16";
+    entry.limitsCheckedAt = claudeDecember2026.includes(entry.id) ? "2026-12-31" : "2026-10-16";
   }
 }
 
 const lifecycles: Array<{ routes: readonly ProviderConfig["type"][]; models: readonly string[]; retirementDate?: string; replacementModel: string }> = [
+  // Codex still has workspace-specific exceptions for the December 5.6 transition.
+  { routes: ["codex"], models: ["gpt-5.6-sol"], replacementModel: DEFAULT_OPENAI_MODEL },
+  { routes: ["codex"], models: ["gpt-5.6-terra"], replacementModel: "gpt-6.1-terra" },
+  { routes: ["openai"], models: ["gpt-4o", "gpt-4o-mini", "gpt-4.1", "gpt-4.1-mini"], retirementDate: "2027-01-14", replacementModel: "gpt-6-luna" },
+  { routes: ["openai"], models: ["gpt-5.1", "gpt-5.3-codex"], retirementDate: "2027-04-01", replacementModel: DEFAULT_OPENAI_MODEL },
+  { routes: ["openai"], models: ["gpt-5.4-nano"], retirementDate: "2027-04-01", replacementModel: "gpt-6-luna" },
+  { routes: ["anthropic"], models: ["claude-opus-4-5", "claude-opus-4-5-20251101"], retirementDate: "2027-01-22", replacementModel: DEFAULT_ANTHROPIC_MODEL },
   { routes: ["codex"], models: ["gpt-5.4"], retirementDate: "2026-08-31", replacementModel: DEFAULT_OPENAI_MODEL },
   { routes: ["codex"], models: ["gpt-5.4-mini"], retirementDate: "2026-08-31", replacementModel: "gpt-6-luna" },
   { routes: ["codex"], models: ["gpt-5.3-codex-spark"], retirementDate: "2026-09-14", replacementModel: "gpt-6-luna" },
@@ -127,7 +146,9 @@ const lifecycles: Array<{ routes: readonly ProviderConfig["type"][]; models: rea
 export function modelLifecycle(model: string, route: ProviderConfig["type"] = "openai", now = new Date()): ModelLifecycle | undefined {
   const id = model.trim().toLowerCase();
   const canonical = route === "openai" ? openaiSnapshots.find(([, snapshots]) => snapshots.includes(id))?.[0] ?? id : id;
-  const lifecycle = lifecycles.find(entry => entry.routes.includes(route) && (entry.models.includes(id) || entry.models.includes(canonical)));
+  // An exact snapshot can retire before its family alias.
+  const lifecycle = lifecycles.find(entry => entry.routes.includes(route) && entry.models.includes(id))
+    ?? lifecycles.find(entry => entry.routes.includes(route) && entry.models.includes(canonical));
   if (!lifecycle) return undefined;
   return { status: lifecycle.retirementDate && now.getTime() >= Date.parse(`${lifecycle.retirementDate}T00:00:00Z`) ? "retired" : "deprecated", retirementDate: lifecycle.retirementDate, replacementModel: lifecycle.replacementModel };
 }

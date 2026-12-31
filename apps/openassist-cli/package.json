@@ -1,6 +1,6 @@
 {
   "name": "@openassist/openassist-cli",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@iarna/toml": "^2.2.5",
-    "@inquirer/prompts": "^8.8.2",
+    "@inquirer/prompts": "^10.0.3",
     "@openassist/config": "workspace:*",
     "@openassist/core-runtime": "workspace:*",
     "@openassist/core-types": "workspace:*",
@@ -21,7 +21,7 @@
     "@openassist/observability": "workspace:*",
     "@openassist/storage-sqlite": "workspace:*",
     "commander": "^15.1.0",
-    "tar": "^8.1.7"
+    "tar": "^8.2.3"
   },
   "bin": {
     "openassist": "dist/index.js"

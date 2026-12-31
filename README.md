@@ -60,12 +60,12 @@ Provider route rules that matter at a glance:
 - OpenAI remains the public API-key route.
 - Codex remains the separate public account-login route.
 - Codex is intentionally documented as Codex-only in this release.
-- Fresh OpenAI and Codex setup recommends `gpt-6.1-sol` with `xhigh` reasoning, with Astra, Luna and older Sol alternatives. GPT-6.1 Sol excludes `none` on these routes; `Default` omits the parameter. Saved model IDs and tuning remain unchanged.
-- Fresh Anthropic setup recommends `claude-opus-5-5` for complex autonomous work; `claude-sonnet-5-5` and `claude-haiku-5-5` provide faster alternatives. Haiku 5.5 defaults to adaptive thinking/medium effort and accepts disabled thinking at high effort or below. Wizard exposes verified thinking/effort and output limits, plus manual budgets for compatible older models.
-- Saved model IDs remain unchanged. Retired Codex `gpt-5.4` selections block readiness until you explicitly choose a replacement in `openassist setup wizard`. See [model compatibility](docs/providers/model-compatibility.md).
+- Fresh OpenAI and Codex setups suggest `gpt-6.2-sol` with `xhigh`. Try `gpt-6.3-astra` for demanding work or `gpt-6.1-terra` for speed.
+- Fresh Anthropic setups suggest `claude-opus-5-6`. Alternatives include `claude-sonnet-5-6`, `claude-fable-5-2` and `claude-haiku-5-5`. The catalog also recognizes `claude-mythos-5-2` for approved accounts.
+- Saved model IDs and tuning remain unchanged. Retired Codex `gpt-5.4` selections block readiness until you explicitly choose a replacement in `openassist setup wizard`. See [model compatibility](docs/providers/model-compatibility.md).
 - Azure Foundry is the Azure resource-style `/openai/v1/` route, uses the Responses API only, and requires a deployed Azure deployment name plus either API-key or Entra host auth.
 
-The full conversational catalog includes GPT-6/6.1, GPT-5.6 and its alias, GPT-5.5/Pro, older GPT/Pro/o-series families and verified API pins; Claude includes Opus 5.5, Sonnet 5.5, Fable/Mythos 5/5.1, Opus 4.7/4.8 and retained compatible families. Retired IDs require explicit repair; announced deprecations appear in setup readiness and status with their dates. Azure keeps your deployment name and requires a known underlying model for tuning. Wizard exposes API/Azure Standard/Pro execution and Claude output budgets. [Model compatibility](docs/providers/model-compatibility.md) lists exact controls, availability limits and preserved-thinking behavior.
+Setup filters reasoning and thinking choices by route and model. Check [model compatibility](docs/providers/model-compatibility.md) for effort settings, output limits and retirement dates.
 
 Anthropic uses the official TypeScript SDK. Quickstart/wizard saves the API key through the operator env file and supports optional `workspaceId` for multi-workspace keys. Source integration uses SDK `0.135.0`, API-safe tool-name mapping and complete bounded tool/thinking replay, including safe continuation after round limits and interrupted turns; SDK debug logging and automatic tracing are disabled. Published `v0.2.4` delivers these improvements with SDK `0.135.0`; older immutable `v0.2.3` contains SDK `0.131.0` and needs an explicit update. Current source dependencies, credential handling and deferred live checks are recorded in the [provider/channel readiness guide](docs/operations/provider-channel-readiness.md).
 
@@ -81,7 +81,7 @@ Channel replies render with channel-safe formatting, long replies are chunked cl
 
 ## Install and First Reply
 
-Current stable: [v0.2.8](https://github.com/openassistuk/openassist/releases/tag/v0.2.8). See the [release notes](docs/releases/v0.2.8.md) for changes and update guidance; existing installations need an explicit update.
+Current stable: [v0.2.8](https://github.com/openassistuk/openassist/releases/tag/v0.2.8). See the [release notes](docs/releases/v0.2.8.md) for changes and update guidance; existing installations need an explicit update. The [0.2.9 source candidate](docs/releases/v0.2.9.md) is awaiting publication.
 
 ### Install the packaged stable release
 
@@ -115,7 +115,7 @@ For source development or testing the latest main revision:
 curl -fsSL https://raw.githubusercontent.com/openassistuk/openassist/main/install.sh | bash -s -- --source --ref main
 ```
 
-This downloads source into `~/openassist`, builds it, and starts guided setup on an interactive terminal. Source builds use Git, Node `>=24.24.0 <25` and pnpm `12.29.0`; bootstrap checks for these and can install missing prerequisites, which may require elevated permission. For branches, PRs and isolated local changes, see [developer testing](docs/operations/developer-testing.md).
+This downloads source into `~/openassist`, builds it, and starts guided setup on an interactive terminal. Source builds use Git, Node `>=24.24.0 <25` and pnpm `12.31.0`; bootstrap checks for these and can install missing prerequisites, which may require elevated permission. For branches, PRs and isolated local changes, see [developer testing](docs/operations/developer-testing.md).
 
 ### Finish setup and send a message
 
@@ -316,7 +316,7 @@ Setup readiness rejects malformed bind addresses before attempting network probe
 Current source builds require Node.js `>=24.24.0 <25`; packaged releases carry their own runtime. Existing source hosts on older Node versions must update both shell and service runtimes before using the new source release. Follow the [backup, service verification and rollback procedure](docs/operations/upgrade-and-rollback.md#node-24-runtime-migration); saved configuration, model IDs, credentials and conversations are preserved.
 
 
-pnpm 12.29.0 ships a native executable. Bootstrap and CI install it through npm with `--allow-scripts=pnpm`; Corepack is no longer used. Workspace build permissions remain explicitly listed in `pnpm-workspace.yaml` under `allowBuilds`. Dependency audits invoke the package-manager executable directly on Linux, macOS and Windows and retain both complete JSON reports under `coverage/audit`.
+pnpm 12.31.0 ships a native executable. Bootstrap and CI install it through npm with `--allow-scripts=pnpm`; Corepack is no longer used. Workspace build permissions remain explicitly listed in `pnpm-workspace.yaml` under `allowBuilds`. Dependency audits invoke the package-manager executable directly on Linux, macOS and Windows and retain both complete JSON reports under `coverage/audit`.
 
 Windows source command launches and readiness probes reject an unsupported first `pnpm.cmd` shim or missing pnpm on the selected PATH. They do not search again for another executable; install the checkout's pinned npm-managed pnpm to repair that prerequisite. Windows operator/service parity remains out of scope.
 
